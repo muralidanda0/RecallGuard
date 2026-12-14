@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active_Product_Recalls</fullName>
+    <columns>NAME</columns>
+    <columns>Recall_Manager__c</columns>
+    <columns>Recall_Classification__c</columns>
+    <columns>Recall_Status__c</columns>
+    <columns>Recall_Title__c</columns>
+    <columns>OBJECT_ID</columns>
+    <columns>Recovery_Percentage__c</columns>
+    <columns>Target_Completion_Date__c</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>Recall_Status__c</field>
+        <operation>equals</operation>
+        <value>Initiated,Notification In Progress,Recovery In Progress</value>
+    </filters>
+    <label>Active Product Recalls</label>
+</ListView>
