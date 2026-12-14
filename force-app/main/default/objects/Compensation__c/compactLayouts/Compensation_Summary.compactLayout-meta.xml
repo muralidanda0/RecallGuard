@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Compensation_Summary</fullName>
+    <fields>Name</fields>
+    <fields>Compensation_Type__c</fields>
+    <fields>Compensation_Status__c</fields>
+    <fields>Approval_Status__c</fields>
+    <fields>Total_Compensation_Amount__c</fields>
+    <fields>Settled_Amount__c</fields>
+    <fields>Outstanding_Amount__c</fields>
+    <label>Compensation Summary</label>
+</CompactLayout>

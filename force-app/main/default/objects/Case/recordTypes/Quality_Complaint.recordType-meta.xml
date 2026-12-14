@@ -3,7 +3,74 @@
     <fullName>Quality_Complaint</fullName>
     <active>true</active>
     <businessProcess>Quality Complaint Process</businessProcess>
+    <compactLayoutAssignment>Complaint_Summary</compactLayoutAssignment>
     <label>Quality Complaint</label>
+    <picklistValues>
+        <picklist>Complaint_Category__c</picklist>
+        <values>
+            <fullName>Contamination</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Expired Product</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incorrect Composition</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Labelling Error</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manufacturing Defect</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Packaging Defect</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Performance Failure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Product Damage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Safety Concern</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Storage Issue</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Complaint_Severity__c</picklist>
+        <values>
+            <fullName>Critical</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>High</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Low</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medium</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
     <picklistValues>
         <picklist>Origin</picklist>
         <values>
@@ -20,6 +87,17 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>PotentialLiability__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Priority</picklist>
         <values>
             <fullName>High</fullName>
@@ -32,6 +110,45 @@
         <values>
             <fullName>Medium</fullName>
             <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Product__c</picklist>
+        <values>
+            <fullName>GC1020</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GC1040</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GC1060</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GC3020</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GC3040</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GC3060</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GC5020</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GC5040</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GC5060</fullName>
+            <default>false</default>
         </values>
     </picklistValues>
     <picklistValues>
@@ -62,6 +179,17 @@
         </values>
         <values>
             <fullName>Performance</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>SLAViolation__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
             <default>false</default>
         </values>
     </picklistValues>
