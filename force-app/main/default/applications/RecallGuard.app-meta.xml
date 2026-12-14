@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#1B365D</headerColor>
+        <logo>images_1</logo>
+        <logoVersion>1</logoVersion>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <description>Enterprise Product Recall and Quality Complaint Management System</description>
+    <formFactors>Small</formFactors>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>RecallGuard</label>
+    <navType>Standard</navType>
+    <tabs>standard-home</tabs>
+    <tabs>standard-Account</tabs>
+    <tabs>standard-Contact</tabs>
+    <tabs>standard-Product2</tabs>
+    <tabs>Product_Batch__c</tabs>
+    <tabs>Batch_Distribution__c</tabs>
+    <tabs>standard-Case</tabs>
+    <tabs>Quality_Investigation__c</tabs>
+    <tabs>Product_Recall__c</tabs>
+    <tabs>Recall_Item__c</tabs>
+    <tabs>Product_Recovery__c</tabs>
+    <tabs>Compensation__c</tabs>
+    <tabs>Corrective_Action__c</tabs>
+    <tabs>Recall_Expense__c</tabs>
+    <tabs>standard-report</tabs>
+    <tabs>standard-Dashboard</tabs>
+    <uiType>Lightning</uiType>
+    <utilityBar>RecallGuard_UtilityBar</utilityBar>
+</CustomApplication>
