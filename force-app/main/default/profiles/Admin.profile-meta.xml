@@ -5,42 +5,72 @@
         <layout>Account-Account Layout</layout>
     </layoutAssignments>
     <layoutAssignments>
-        <layout>Account-Account Layout</layout>
+        <layout>Account-Distributor Layout</layout>
         <recordType>Account.Distributor</recordType>
     </layoutAssignments>
     <layoutAssignments>
-        <layout>Account-Account Layout</layout>
+        <layout>Account-Manufacturer %26 Supplier Layout</layout>
         <recordType>Account.Manufacturer_Supplier</recordType>
     </layoutAssignments>
     <layoutAssignments>
-        <layout>Account-Account Layout</layout>
+        <layout>Account-Service Provider Layout</layout>
         <recordType>Account.Service_Provider</recordType>
     </layoutAssignments>
     <layoutAssignments>
-        <layout>Case-Case Layout</layout>
+        <layout>Batch_Distribution__c-Batch Distribution Layout</layout>
     </layoutAssignments>
     <layoutAssignments>
         <layout>Case-Case Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Case-Quality Complaint Layout</layout>
         <recordType>Case.Quality_Complaint</recordType>
     </layoutAssignments>
     <layoutAssignments>
-        <layout>Case-Case Layout</layout>
+        <layout>Case-Safety Incident Layout</layout>
         <recordType>Case.Safety_Incident</recordType>
     </layoutAssignments>
     <layoutAssignments>
         <layout>Compensation__c-Compensation Layout</layout>
     </layoutAssignments>
     <layoutAssignments>
-        <layout>Compensation__c-Compensation Layout</layout>
+        <layout>Compensation__c-Credit Note Layout</layout>
         <recordType>Compensation__c.Credit_Note</recordType>
     </layoutAssignments>
     <layoutAssignments>
-        <layout>Compensation__c-Compensation Layout</layout>
+        <layout>Compensation__c-Product Replacement Layout</layout>
         <recordType>Compensation__c.Product_Replacement</recordType>
     </layoutAssignments>
     <layoutAssignments>
-        <layout>Compensation__c-Compensation Layout</layout>
+        <layout>Compensation__c-Refund Layout</layout>
         <recordType>Compensation__c.Refund</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Contact-Contact Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Corrective_Action__c-Corrective Action Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Product2-Product Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Product_Batch__c-Product Batch Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Product_Recall__c-Product Recall Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Product_Recovery__c-Product Recovery Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Quality_Investigation__c-Quality Investigation Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Recall_Expense__c-Recall Expense Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Recall_Item__c-Recall Item Layout</layout>
     </layoutAssignments>
     <loginFlows>
         <flow>Special_Org_Warning</flow>

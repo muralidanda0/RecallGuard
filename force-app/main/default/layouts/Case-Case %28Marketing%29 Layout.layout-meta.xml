@@ -348,6 +348,10 @@
     </relatedLists>
     <relatedLists>
         <fields>NAME</fields>
+        <fields>Investigation_Priority__c</fields>
+        <fields>Investigation_Title__c</fields>
+        <fields>Investigation_Status__c</fields>
+        <fields>Due_Date__c</fields>
         <relatedList>Quality_Investigation__c.Quality_Complaint__c</relatedList>
     </relatedLists>
     <relatedObjects>ContactId</relatedObjects>
