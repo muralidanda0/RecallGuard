@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Recall_Management</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISPICKVAL(Recall_Status__c, &quot;Draft&quot;)),
+    NOT(ISPICKVAL(Recall_Status__c, &quot;Cancelled&quot;)),
+    OR(
+        ISBLANK(Recall_Manager__c),
+        ISBLANK(Approving_Authority__c),
+        ISBLANK(TEXT(Recall_Classification__c)),
+        ISPICKVAL(
+            Recall_Classification__c,
+            &quot;Pending Assessment&quot;
+        )
+    )
+)</errorConditionFormula>
+    <errorMessage>Assign a Recall Manager, Approving Authority and Recall Classification before proceeding with the recall.</errorMessage>
+</ValidationRule>

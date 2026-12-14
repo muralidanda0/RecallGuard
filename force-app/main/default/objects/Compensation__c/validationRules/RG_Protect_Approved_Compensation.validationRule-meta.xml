@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Protect_Approved_Compensation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISNEW()),
+    OR(
+        ISPICKVAL(
+            PRIORVALUE(Approval_Status__c),
+            &quot;Approved&quot;
+        ),
+        ISPICKVAL(
+            PRIORVALUE(Compensation_Status__c),
+            &quot;Partially Settled&quot;
+        ),
+        ISPICKVAL(
+            PRIORVALUE(Compensation_Status__c),
+            &quot;Settled&quot;
+        ),
+        BLANKVALUE(
+            PRIORVALUE(Settled_Amount__c), 0
+        ) &gt; 0
+    ),
+    OR(
+        ISCHANGED(Product_Recovery__c),
+        ISCHANGED(Compensation_Type__c),
+        ISCHANGED(Compensation_Quantity__c),
+        ISCHANGED(Unit_Compensation_Rate__c),
+        ISCHANGED(Deduction_Amount__c)
+    )
+)</errorConditionFormula>
+    <errorMessage>Approved compensation details cannot be modified directly. Obtain authorization for any financial corrections.</errorMessage>
+</ValidationRule>

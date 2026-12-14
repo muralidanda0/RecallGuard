@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Investigation_Start_Details</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(Investigation_Status__c, &quot;In Progress&quot;),
+        ISPICKVAL(Investigation_Status__c, &quot;Awaiting Test Results&quot;),
+        ISPICKVAL(Investigation_Status__c, &quot;Under Review&quot;),
+        ISPICKVAL(Investigation_Status__c, &quot;Completed&quot;),
+        ISPICKVAL(Investigation_Status__c, &quot;Reopened&quot;)
+    ),
+    OR(
+        ISBLANK(Start_Date__c),
+        ISBLANK(TEXT(Investigation_Method__c))
+    )
+)</errorConditionFormula>
+    <errorMessage>Start Date and Investigation Method are required before proceeding with the investigation.</errorMessage>
+</ValidationRule>

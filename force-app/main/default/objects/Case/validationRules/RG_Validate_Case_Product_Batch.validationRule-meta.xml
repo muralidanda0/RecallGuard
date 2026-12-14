@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Validate_Case_Product_Batch</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Product_Batch__c)),
+    OR(
+        ISBLANK(ProductId),
+        Product_Batch__r.Product__c &lt;&gt; ProductId
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Product_Batch__c</errorDisplayField>
+    <errorMessage>The selected Product Batch must belong to the Product specified in this complaint.</errorMessage>
+</ValidationRule>

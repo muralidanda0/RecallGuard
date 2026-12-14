@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Quality_Specifications</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    OR(
+        NOT(ISBLANK(Manufacturer__c)),
+        NOT(ISBLANK(TEXT(Product_Category__c)))
+    ),
+    IsActive,
+    Recall_Eligible__c,
+    LEN(Quality_Specifications__c) = 0
+)</errorConditionFormula>
+    <errorDisplayField>Quality_Specifications__c</errorDisplayField>
+    <errorMessage>Quality Specifications are required for active recall-eligible products.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Validate_Estimated_Affected_Quantity</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    Estimated_Affected_Quantity__c &lt; 0,
+    AND(
+        NOT(ISBLANK(Estimated_Affected_Quantity__c)),
+        Estimated_Affected_Quantity__c &lt;
+        BLANKVALUE(Confirmed_Defective_Quantity__c, 0)
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Estimated_Affected_Quantity__c</errorDisplayField>
+    <errorMessage>Estimated Affected Quantity cannot be negative or less than Confirmed Defective Quantity.</errorMessage>
+</ValidationRule>

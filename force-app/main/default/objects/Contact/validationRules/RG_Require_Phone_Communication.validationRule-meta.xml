@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Phone_Communication</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    Recall_Notification_Enabled__c,
+    ISPICKVAL(Preferred_Communication__c, &quot;Phone&quot;),
+    ISBLANK(Phone),
+    ISBLANK(MobilePhone)
+)</errorConditionFormula>
+    <errorMessage>Provide a Phone or Mobile Phone number for phone communication.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Effectiveness_Criteria</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(Action_Status__c, &quot;Under Effectiveness Review&quot;),
+        ISPICKVAL(Action_Status__c, &quot;Closed&quot;)
+    ),
+    LEN(Effectiveness_Criteria__c) = 0
+)</errorConditionFormula>
+    <errorDisplayField>Effectiveness_Criteria__c</errorDisplayField>
+    <errorMessage>Define Effectiveness Criteria before reviewing or closing this corrective action.</errorMessage>
+</ValidationRule>

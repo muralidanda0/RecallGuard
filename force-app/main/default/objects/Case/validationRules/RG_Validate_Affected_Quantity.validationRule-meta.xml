@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Validate_Affected_Quantity</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Affected_Quantity__c)),
+    Affected_Quantity__c &lt;= 0
+)</errorConditionFormula>
+    <errorDisplayField>Affected_Quantity__c</errorDisplayField>
+    <errorMessage>Affected Quantity must be greater than zero when provided.</errorMessage>
+</ValidationRule>

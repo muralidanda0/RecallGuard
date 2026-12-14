@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Validate_Recall_Approval_Date</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    AND(
+        ISPICKVAL(Approval_Status__c, &quot;Approved&quot;),
+        ISBLANK(Approval_Date__c)
+    ),
+    AND(
+        NOT(ISBLANK(Approval_Date__c)),
+        Approval_Date__c &gt; NOW()
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Approval_Date__c</errorDisplayField>
+    <errorMessage>Approval Date is required for approved recalls and cannot be in the future.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Manufacturer</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    IsActive,
+    NOT(ISBLANK(TEXT(Product_Category__c))),
+    ISBLANK(Manufacturer__c)
+)</errorConditionFormula>
+    <errorDisplayField>Manufacturer__c</errorDisplayField>
+    <errorMessage>A Manufacturer is required for an active product.</errorMessage>
+</ValidationRule>

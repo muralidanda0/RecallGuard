@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Validate_Recovery_Disposition</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    AND(
+        Disposed_Quantity__c &gt; 0,
+        OR(
+            ISBLANK(TEXT(Disposition_Method__c)),
+            ISPICKVAL(
+                Disposition_Method__c,
+                &quot;Pending Decision&quot;
+            ),
+            ISPICKVAL(
+                Disposition_Method__c,
+                &quot;Quarantine&quot;
+            ),
+            ISBLANK(Disposition_Date__c)
+        )
+    ),
+    AND(
+        NOT(ISBLANK(Disposition_Date__c)),
+        OR(
+            Disposition_Date__c &gt; TODAY(),
+            ISBLANK(Received_Date__c),
+            Disposition_Date__c &lt; Received_Date__c
+        )
+    )
+)</errorConditionFormula>
+    <errorMessage>Record a valid final disposition method and date. Disposition Date cannot precede Received Date or be in the future.</errorMessage>
+</ValidationRule>

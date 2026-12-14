@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Recovery_Receipt_Details</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(Recovery_Status__c, &quot;Received&quot;),
+        ISPICKVAL(Recovery_Status__c, &quot;Under Verification&quot;),
+        ISPICKVAL(Recovery_Status__c, &quot;Verified&quot;),
+        ISPICKVAL(Recovery_Status__c, &quot;Awaiting Disposition&quot;),
+        ISPICKVAL(Recovery_Status__c, &quot;Completed&quot;),
+        Received_Quantity__c &gt; 0
+    ),
+    OR(
+        ISBLANK(Received_Date__c),
+        BLANKVALUE(Received_Quantity__c, 0) &lt;= 0,
+        ISBLANK(TRIM(Recovery_Location__c))
+    )
+)</errorConditionFormula>
+    <errorMessage>Received Date, Received Quantity and Recovery Location are required when recovered products are received.</errorMessage>
+</ValidationRule>

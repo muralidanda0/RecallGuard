@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Prevent_Excess_Item_Quantity</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Product_Batch__c)),
+    BLANKVALUE(Affected_Quantity__c, 0) &gt;
+    BLANKVALUE(
+        Product_Batch__r.Manufactured_Quantity__c,
+        0
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Affected_Quantity__c</errorDisplayField>
+    <errorMessage>Affected Quantity cannot exceed the Manufactured Quantity of the selected Product Batch.</errorMessage>
+</ValidationRule>

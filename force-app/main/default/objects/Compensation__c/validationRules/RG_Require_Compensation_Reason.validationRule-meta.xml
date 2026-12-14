@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Compensation_Reason</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISPICKVAL(Compensation_Status__c, &quot;Draft&quot;)),
+    NOT(ISPICKVAL(Compensation_Status__c, &quot;Cancelled&quot;)),
+    LEN(Compensation_Reason__c) = 0
+)</errorConditionFormula>
+    <errorDisplayField>Compensation_Reason__c</errorDisplayField>
+    <errorMessage>Provide a Compensation Reason before proceeding with the compensation request.</errorMessage>
+</ValidationRule>

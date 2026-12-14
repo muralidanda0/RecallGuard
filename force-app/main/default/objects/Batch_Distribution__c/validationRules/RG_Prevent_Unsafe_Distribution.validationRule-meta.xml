@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Prevent_Unsafe_Distribution</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    OR(
+        ISNEW(),
+        ISPICKVAL(
+            PRIORVALUE(Distribution_Status__c),
+            &quot;Pending&quot;
+        ),
+        ISPICKVAL(
+            PRIORVALUE(Distribution_Status__c),
+            &quot;Cancelled&quot;
+        )
+    ),
+    NOT(ISPICKVAL(Distribution_Status__c, &quot;Pending&quot;)),
+    NOT(ISPICKVAL(Distribution_Status__c, &quot;Cancelled&quot;)),
+    OR(
+        Product_Batch__r.Distribution_Blocked__c,
+        NOT(
+            ISPICKVAL(
+                Product_Batch__r.Quality_Inspection_Status__c,
+                &quot;Passed&quot;
+            )
+        ),
+        NOT(Product_Batch__r.Product__r.IsActive),
+        AND(
+            NOT(ISBLANK(Product_Batch__r.Expiry_Date__c)),
+            OR(
+                Product_Batch__r.Expiry_Date__c &lt; TODAY(),
+                Distribution_Date__c &gt;
+                Product_Batch__r.Expiry_Date__c
+            )
+        ),
+        ISPICKVAL(Distribution_Status__c, &quot;Recall Initiated&quot;),
+        ISPICKVAL(Distribution_Status__c, &quot;Partially Recovered&quot;),
+        ISPICKVAL(Distribution_Status__c, &quot;Fully Recovered&quot;)
+    )
+)</errorConditionFormula>
+    <errorMessage>New shipments require an active product, a quality-approved, unexpired and unrestricted batch, and a valid shipment status.</errorMessage>
+</ValidationRule>

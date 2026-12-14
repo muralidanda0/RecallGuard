@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Expected_Recovery_Quantity</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISPICKVAL(Recovery_Status__c, &quot;Requested&quot;)),
+    NOT(ISPICKVAL(Recovery_Status__c, &quot;Cancelled&quot;)),
+    OR(
+        ISBLANK(Expected_Recovery_Quantity__c),
+        Expected_Recovery_Quantity__c &lt;= 0
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Expected_Recovery_Quantity__c</errorDisplayField>
+    <errorMessage>Expected Recovery Quantity must be greater than zero before proceeding with recovery operations.</errorMessage>
+</ValidationRule>

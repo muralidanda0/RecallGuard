@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Investigation_Completion</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Investigation_Status__c, &quot;Completed&quot;),
+    OR(
+        ISBLANK(Quality_Manager__c),
+        ISBLANK(TEXT(Root_Cause_Category__c)),
+        ISBLANK(TEXT(Investigation_Risk_Level__c)),
+        ISPICKVAL(
+            Investigation_Risk_Level__c,
+            &quot;Not Assessed&quot;
+        ),
+        ISBLANK(TEXT(Recommended_Action__c)),
+        ISPICKVAL(
+            Recommended_Action__c,
+            &quot;Pending Assessment&quot;
+        ),
+        ISPICKVAL(
+            Recommended_Action__c,
+            &quot;Additional Testing&quot;
+        ),
+        LEN(Investigation_Conclusion__c) = 0
+    )
+)</errorConditionFormula>
+    <errorMessage>Complete the quality manager assignment, root cause classification, risk assessment, final recommended action and investigation conclusion before completing the investigation.</errorMessage>
+</ValidationRule>

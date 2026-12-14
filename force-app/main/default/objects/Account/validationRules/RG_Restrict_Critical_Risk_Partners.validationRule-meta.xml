@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Restrict_Critical_Risk_Partners</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(TEXT(Partner_Type__c))),
+    ISPICKVAL(Risk_Level__c, &quot;Critical&quot;),
+    NOT(Distribution_Restricted__c)
+)</errorConditionFormula>
+    <errorDisplayField>Distribution_Restricted__c</errorDisplayField>
+    <errorMessage>Distribution must be restricted for partners with a Critical risk level.</errorMessage>
+</ValidationRule>

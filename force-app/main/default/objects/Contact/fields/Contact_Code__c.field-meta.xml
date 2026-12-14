@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contact_Code__c</fullName>
+    <description>Automatically generates a unique contact identifier.</description>
+    <displayFormat>CON-{00000}</displayFormat>
+    <externalId>false</externalId>
+    <label>Contact Code</label>
+    <type>AutoNumber</type>
+</CustomField>

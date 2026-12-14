@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Prevent_Recovery_Cancellation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Recovery_Status__c, &quot;Cancelled&quot;),
+    OR(
+        BLANKVALUE(Received_Quantity__c, 0) &gt; 0,
+        BLANKVALUE(Verified_Quantity__c, 0) &gt; 0,
+        BLANKVALUE(Disposed_Quantity__c, 0) &gt; 0,
+        AND(
+            NOT(ISNEW()),
+            OR(
+                BLANKVALUE(
+                    PRIORVALUE(Received_Quantity__c), 0
+                ) &gt; 0,
+                BLANKVALUE(
+                    PRIORVALUE(Verified_Quantity__c), 0
+                ) &gt; 0,
+                BLANKVALUE(
+                    PRIORVALUE(Disposed_Quantity__c), 0
+                ) &gt; 0
+            )
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Recovery_Status__c</errorDisplayField>
+    <errorMessage>Recovery transactions containing receipt, verification or disposal activities cannot be cancelled directly.</errorMessage>
+</ValidationRule>

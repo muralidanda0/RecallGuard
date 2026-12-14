@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Validate_Compensation_Approval</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    AND(
+        ISPICKVAL(
+            Compensation_Status__c,
+            &quot;Pending Approval&quot;
+        ),
+        NOT(
+            ISPICKVAL(
+                Approval_Status__c,
+                &quot;Pending Approval&quot;
+            )
+        )
+    ),
+    AND(
+        OR(
+            ISPICKVAL(Compensation_Status__c, &quot;Approved&quot;),
+            ISPICKVAL(Compensation_Status__c, &quot;Processing&quot;),
+            ISPICKVAL(
+                Compensation_Status__c,
+                &quot;Partially Settled&quot;
+            ),
+            ISPICKVAL(Compensation_Status__c, &quot;Settled&quot;)
+        ),
+        NOT(
+            ISPICKVAL(Approval_Status__c, &quot;Approved&quot;)
+        )
+    ),
+    AND(
+        ISPICKVAL(Compensation_Status__c, &quot;Rejected&quot;),
+        NOT(
+            ISPICKVAL(Approval_Status__c, &quot;Rejected&quot;)
+        )
+    ),
+    AND(
+        ISPICKVAL(Compensation_Status__c, &quot;Draft&quot;),
+        NOT(
+            OR(
+                ISPICKVAL(
+                    Approval_Status__c,
+                    &quot;Not Submitted&quot;
+                ),
+                ISPICKVAL(
+                    Approval_Status__c,
+                    &quot;Recalled from Approval&quot;
+                )
+            )
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Approval_Status__c</errorDisplayField>
+    <errorMessage>Compensation Status must be consistent with the corresponding Approval Status.</errorMessage>
+</ValidationRule>

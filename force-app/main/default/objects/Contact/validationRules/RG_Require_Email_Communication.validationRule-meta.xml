@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Email_Communication</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    Recall_Notification_Enabled__c,
+    ISPICKVAL(Preferred_Communication__c, &quot;Email&quot;),
+    ISBLANK(Email)
+)</errorConditionFormula>
+    <errorDisplayField>Email</errorDisplayField>
+    <errorMessage>Enter an Email address to receive recall notifications through Email.</errorMessage>
+</ValidationRule>

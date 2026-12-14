@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Positive_Expense_Amount</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISPICKVAL(Expense_Status__c, &quot;Draft&quot;)),
+    NOT(ISPICKVAL(Expense_Status__c, &quot;Cancelled&quot;)),
+    OR(
+        ISBLANK(Expense_Amount__c),
+        Expense_Amount__c &lt;= 0
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Expense_Amount__c</errorDisplayField>
+    <errorMessage>Expense Amount must be greater than zero before proceeding with expense approval or payment.</errorMessage>
+</ValidationRule>

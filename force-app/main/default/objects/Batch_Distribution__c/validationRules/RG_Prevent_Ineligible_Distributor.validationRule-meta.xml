@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Prevent_Ineligible_Distributor</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    OR(
+        ISNEW(),
+        ISPICKVAL(
+            PRIORVALUE(Distribution_Status__c),
+            &quot;Pending&quot;
+        ),
+        ISPICKVAL(
+            PRIORVALUE(Distribution_Status__c),
+            &quot;Cancelled&quot;
+        )
+    ),
+    NOT(ISPICKVAL(Distribution_Status__c, &quot;Pending&quot;)),
+    NOT(ISPICKVAL(Distribution_Status__c, &quot;Cancelled&quot;)),
+    OR(
+        Distributor__r.Distribution_Restricted__c,
+        NOT(
+            ISPICKVAL(
+                Distributor__r.Partner_Status__c,
+                &quot;Active&quot;
+            )
+        ),
+        NOT(
+            ISPICKVAL(
+                Distributor__r.Compliance_Status__c,
+                &quot;Compliant&quot;
+            )
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Distributor__c</errorDisplayField>
+    <errorMessage>Distribution is permitted only to active, compliant and unrestricted business partners.</errorMessage>
+</ValidationRule>

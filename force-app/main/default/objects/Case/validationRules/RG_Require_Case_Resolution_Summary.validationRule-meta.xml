@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Case_Resolution_Summary</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(TEXT(Complaint_Category__c))),
+    ISPICKVAL(Status, &quot;Closed&quot;),
+    LEN(Resolution_Summary__c) = 0
+)</errorConditionFormula>
+    <errorDisplayField>Resolution_Summary__c</errorDisplayField>
+    <errorMessage>Provide a Resolution Summary before closing this quality complaint.</errorMessage>
+</ValidationRule>

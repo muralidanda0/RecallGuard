@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Validate_Manufactured_Quantity</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    ISBLANK(Manufactured_Quantity__c),
+    Manufactured_Quantity__c &lt;= 0
+)</errorConditionFormula>
+    <errorDisplayField>Manufactured_Quantity__c</errorDisplayField>
+    <errorMessage>Manufactured Quantity must be greater than zero.</errorMessage>
+</ValidationRule>

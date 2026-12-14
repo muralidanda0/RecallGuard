@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Critical_Escalation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(Complaint_Severity__c, &quot;Critical&quot;),
+        Safety_Incident__c,
+        Injury_Reported__c
+    ),
+    NOT(Escalation_Required__c)
+)</errorConditionFormula>
+    <errorDisplayField>Escalation_Required__c</errorDisplayField>
+    <errorMessage>Escalation is mandatory for critical complaints, safety incidents and reported injuries.</errorMessage>
+</ValidationRule>

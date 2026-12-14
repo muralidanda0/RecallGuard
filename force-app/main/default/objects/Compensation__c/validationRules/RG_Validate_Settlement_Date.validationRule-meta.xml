@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Validate_Settlement_Date</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Settlement_Date__c)),
+    OR(
+        Settlement_Date__c &gt; TODAY(),
+        ISBLANK(Approval_Date__c),
+        Settlement_Date__c &lt;
+        DATEVALUE(Approval_Date__c)
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Settlement_Date__c</errorDisplayField>
+    <errorMessage>Settlement Date cannot precede Approval Date or be in the future.</errorMessage>
+</ValidationRule>

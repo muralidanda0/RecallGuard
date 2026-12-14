@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Active_Partner_Registration</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(TEXT(Partner_Type__c))),
+    ISPICKVAL(Partner_Status__c, &quot;Active&quot;),
+    ISBLANK(GSTIN__c),
+    ISBLANK(TRIM(Registration_Number__c))
+)</errorConditionFormula>
+    <errorMessage>Provide a GSTIN or Registration Number for an active partner.</errorMessage>
+</ValidationRule>

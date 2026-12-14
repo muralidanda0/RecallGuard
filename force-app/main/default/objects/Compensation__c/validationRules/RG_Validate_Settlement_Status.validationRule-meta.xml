@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Validate_Settlement_Status</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    AND(
+        Settled_Amount__c &gt; 0,
+        NOT(
+            ISPICKVAL(Approval_Status__c, &quot;Approved&quot;)
+        )
+    ),
+    AND(
+        NOT(
+            ISPICKVAL(
+                Compensation_Type__c,
+                &quot;Product Replacement&quot;
+            )
+        ),
+        OR(
+            AND(
+                ISPICKVAL(
+                    Compensation_Status__c,
+                    &quot;Partially Settled&quot;
+                ),
+                OR(
+                    BLANKVALUE(Settled_Amount__c, 0) &lt;= 0,
+                    Settled_Amount__c &gt;=
+                    Total_Compensation_Amount__c
+                )
+            ),
+            AND(
+                ISPICKVAL(
+                    Compensation_Status__c,
+                    &quot;Settled&quot;
+                ),
+                BLANKVALUE(Settled_Amount__c, 0) &lt;&gt;
+                BLANKVALUE(
+                    Total_Compensation_Amount__c, 0
+                )
+            )
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Compensation_Status__c</errorDisplayField>
+    <errorMessage>Compensation must be approved before settlement, and Settlement Status must correspond to the settled amount.</errorMessage>
+</ValidationRule>

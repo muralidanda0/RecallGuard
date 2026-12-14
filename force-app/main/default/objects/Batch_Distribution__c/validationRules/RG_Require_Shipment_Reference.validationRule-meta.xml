@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Shipment_Reference</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISPICKVAL(Distribution_Status__c, &quot;Pending&quot;)),
+    NOT(ISPICKVAL(Distribution_Status__c, &quot;Cancelled&quot;)),
+    ISBLANK(TRIM(Shipment_Reference__c))
+)</errorConditionFormula>
+    <errorDisplayField>Shipment_Reference__c</errorDisplayField>
+    <errorMessage>Shipment Reference is required for confirmed distribution transactions.</errorMessage>
+</ValidationRule>

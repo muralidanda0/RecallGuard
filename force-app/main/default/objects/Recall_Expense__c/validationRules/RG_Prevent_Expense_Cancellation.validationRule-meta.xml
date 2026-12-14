@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Prevent_Expense_Cancellation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Expense_Status__c, &quot;Cancelled&quot;),
+    OR(
+        BLANKVALUE(Paid_Amount__c, 0) &gt; 0,
+        AND(
+            NOT(ISNEW()),
+            OR(
+                BLANKVALUE(
+                    PRIORVALUE(Paid_Amount__c),
+                    0
+                ) &gt; 0,
+                ISPICKVAL(
+                    PRIORVALUE(Expense_Status__c),
+                    &quot;Partially Paid&quot;
+                ),
+                ISPICKVAL(
+                    PRIORVALUE(Expense_Status__c),
+                    &quot;Paid&quot;
+                )
+            )
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Expense_Status__c</errorDisplayField>
+    <errorMessage>Recall expenses cannot be cancelled directly after payment activities have occurred.</errorMessage>
+</ValidationRule>

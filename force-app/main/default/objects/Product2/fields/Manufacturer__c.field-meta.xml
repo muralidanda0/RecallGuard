@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Manufacturer__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Identifies the organization responsible for manufacturing the product.</description>
+    <label>Manufacturer</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Products</relationshipLabel>
+    <relationshipName>Manufactured_Products</relationshipName>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

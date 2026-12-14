@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Delivery_Details</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Distribution_Status__c, &quot;Delivered&quot;),
+    OR(
+        ISBLANK(Delivery_Date__c),
+        ISBLANK(TRIM(Delivery_Location__c))
+    )
+)</errorConditionFormula>
+    <errorMessage>Delivery Date and Delivery Location are required for delivered shipments.</errorMessage>
+</ValidationRule>

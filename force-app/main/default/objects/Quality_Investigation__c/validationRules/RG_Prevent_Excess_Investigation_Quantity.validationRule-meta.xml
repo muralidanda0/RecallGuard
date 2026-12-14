@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Prevent_Excess_Investigation_Quantity</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Product_Batch__c)),
+    OR(
+        BLANKVALUE(Confirmed_Defective_Quantity__c, 0) &gt;
+        Product_Batch__r.Manufactured_Quantity__c,
+        BLANKVALUE(Estimated_Affected_Quantity__c, 0) &gt;
+        Product_Batch__r.Manufactured_Quantity__c
+    )
+)</errorConditionFormula>
+    <errorMessage>Confirmed Defective Quantity and Estimated Affected Quantity cannot exceed the manufactured quantity of the selected batch.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Action_Plan</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISPICKVAL(Action_Status__c, &quot;Draft&quot;)),
+    NOT(ISPICKVAL(Action_Status__c, &quot;Cancelled&quot;)),
+    LEN(Action_Plan__c) = 0
+)</errorConditionFormula>
+    <errorDisplayField>Action_Plan__c</errorDisplayField>
+    <errorMessage>Provide an Action Plan before proceeding with this corrective action.</errorMessage>
+</ValidationRule>

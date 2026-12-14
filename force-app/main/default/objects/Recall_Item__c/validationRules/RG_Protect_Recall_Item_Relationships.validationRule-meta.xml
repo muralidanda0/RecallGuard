@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Protect_Recall_Item_Relationships</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISNEW()),
+    OR(
+        NOT(
+            ISPICKVAL(
+                PRIORVALUE(Recall_Item_Status__c),
+                &quot;Pending&quot;
+            )
+        ),
+        NOT(
+            ISPICKVAL(
+                Recall_Item_Status__c,
+                &quot;Pending&quot;
+            )
+        ),
+        BLANKVALUE(
+            PRIORVALUE(Recovered_Quantity__c),
+            0
+        ) &gt; 0,
+        BLANKVALUE(
+            PRIORVALUE(Quarantined_Quantity__c),
+            0
+        ) &gt; 0,
+        BLANKVALUE(
+            PRIORVALUE(Disposed_Quantity__c),
+            0
+        ) &gt; 0
+    ),
+    OR(
+        ISCHANGED(Product_Recall__c),
+        ISCHANGED(Product_Batch__c)
+    )
+)</errorConditionFormula>
+    <errorMessage>Product Recall and Product Batch cannot be changed after recall item activities have started.</errorMessage>
+</ValidationRule>

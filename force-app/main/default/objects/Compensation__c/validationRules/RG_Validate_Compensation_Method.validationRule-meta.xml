@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Validate_Compensation_Method</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(TEXT(Payment_Method__c))),
+    OR(
+        AND(
+            ISPICKVAL(
+                Compensation_Type__c,
+                &quot;Product Replacement&quot;
+            ),
+            NOT(
+                ISPICKVAL(
+                    Payment_Method__c,
+                    &quot;Product Replacement&quot;
+                )
+            )
+        ),
+        AND(
+            ISPICKVAL(
+                Compensation_Type__c,
+                &quot;Credit Note&quot;
+            ),
+            NOT(
+                ISPICKVAL(
+                    Payment_Method__c,
+                    &quot;Credit Adjustment&quot;
+                )
+            )
+        ),
+        AND(
+            ISPICKVAL(Compensation_Type__c, &quot;Refund&quot;),
+            OR(
+                ISPICKVAL(
+                    Payment_Method__c,
+                    &quot;Product Replacement&quot;
+                ),
+                ISPICKVAL(
+                    Payment_Method__c,
+                    &quot;Credit Adjustment&quot;
+                )
+            )
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Payment_Method__c</errorDisplayField>
+    <errorMessage>Select a Payment Method that is compatible with the Compensation Type.</errorMessage>
+</ValidationRule>

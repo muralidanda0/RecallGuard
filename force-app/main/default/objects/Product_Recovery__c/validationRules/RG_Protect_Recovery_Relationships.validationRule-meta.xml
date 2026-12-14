@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Protect_Recovery_Relationships</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISNEW()),
+    OR(
+        NOT(
+            OR(
+                ISPICKVAL(
+                    PRIORVALUE(Recovery_Status__c),
+                    &quot;Requested&quot;
+                ),
+                ISPICKVAL(
+                    PRIORVALUE(Recovery_Status__c),
+                    &quot;Pickup Scheduled&quot;
+                )
+            )
+        ),
+        NOT(
+            OR(
+                ISPICKVAL(
+                    Recovery_Status__c,
+                    &quot;Requested&quot;
+                ),
+                ISPICKVAL(
+                    Recovery_Status__c,
+                    &quot;Pickup Scheduled&quot;
+                )
+            )
+        ),
+        BLANKVALUE(Received_Quantity__c, 0) &gt; 0,
+        BLANKVALUE(
+            PRIORVALUE(Received_Quantity__c), 0
+        ) &gt; 0
+    ),
+    OR(
+        ISCHANGED(Recall_Item__c),
+        ISCHANGED(Batch_Distribution__c)
+    )
+)</errorConditionFormula>
+    <errorMessage>Recall Item and Batch Distribution cannot be changed after recovery pickup or receipt activities have started.</errorMessage>
+</ValidationRule>

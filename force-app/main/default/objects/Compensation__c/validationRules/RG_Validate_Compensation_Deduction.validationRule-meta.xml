@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Validate_Compensation_Deduction</fullName>
+    <active>true</active>
+    <errorConditionFormula>BLANKVALUE(Deduction_Amount__c, 0)
+&gt;
+BLANKVALUE(Base_Compensation_Amount__c, 0)</errorConditionFormula>
+    <errorDisplayField>Deduction_Amount__c</errorDisplayField>
+    <errorMessage>Deduction Amount cannot exceed the Base Compensation Amount.</errorMessage>
+</ValidationRule>

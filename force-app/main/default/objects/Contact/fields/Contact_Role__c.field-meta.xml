@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contact_Role__c</fullName>
+    <description>Identifies the contact&apos;s responsibility in the product supply chain and recall process.</description>
+    <label>Contact Role</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Quality Manager</fullName>
+                <default>false</default>
+                <label>Quality Manager</label>
+            </value>
+            <value>
+                <fullName>Quality Inspector</fullName>
+                <default>false</default>
+                <label>Quality Inspector</label>
+            </value>
+            <value>
+                <fullName>Recall Coordinator</fullName>
+                <default>false</default>
+                <label>Recall Coordinator</label>
+            </value>
+            <value>
+                <fullName>Distributor Representative</fullName>
+                <default>false</default>
+                <label>Distributor Representative</label>
+            </value>
+            <value>
+                <fullName>Retailer Representative</fullName>
+                <default>false</default>
+                <label>Retailer Representative</label>
+            </value>
+            <value>
+                <fullName>Warehouse Manager</fullName>
+                <default>false</default>
+                <label>Warehouse Manager</label>
+            </value>
+            <value>
+                <fullName>Customer</fullName>
+                <default>false</default>
+                <label>Customer</label>
+            </value>
+            <value>
+                <fullName>Finance Representative</fullName>
+                <default>false</default>
+                <label>Finance Representative</label>
+            </value>
+            <value>
+                <fullName>Compliance Officer</fullName>
+                <default>false</default>
+                <label>Compliance Officer</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

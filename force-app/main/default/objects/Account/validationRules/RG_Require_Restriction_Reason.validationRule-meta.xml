@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Restriction_Reason</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(TEXT(Partner_Type__c))),
+    Distribution_Restricted__c,
+    ISBLANK(Restriction_Reason__c)
+)</errorConditionFormula>
+    <errorDisplayField>Restriction_Reason__c</errorDisplayField>
+    <errorMessage>Provide a reason when distribution activities are restricted.</errorMessage>
+</ValidationRule>

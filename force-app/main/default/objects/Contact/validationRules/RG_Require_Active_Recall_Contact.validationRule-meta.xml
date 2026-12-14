@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Active_Recall_Contact</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    Recall_Notification_Enabled__c,
+    NOT(ISPICKVAL(Contact_Status__c, &quot;Active&quot;))
+)</errorConditionFormula>
+    <errorDisplayField>Recall_Notification_Enabled__c</errorDisplayField>
+    <errorMessage>Recall notifications can only be enabled for active contacts.</errorMessage>
+</ValidationRule>

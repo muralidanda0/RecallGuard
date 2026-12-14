@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Implementation_Details</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(Action_Status__c, &quot;Implemented&quot;),
+        ISPICKVAL(Action_Status__c, &quot;Under Effectiveness Review&quot;),
+        ISPICKVAL(Action_Status__c, &quot;Closed&quot;)
+    ),
+    LEN(Implementation_Details__c) = 0
+)</errorConditionFormula>
+    <errorDisplayField>Implementation_Details__c</errorDisplayField>
+    <errorMessage>Document the Implementation Details before proceeding to effectiveness review or closure.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Settlement_Details</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    OR(
+        Settled_Amount__c &gt; 0,
+        ISPICKVAL(
+            Compensation_Status__c,
+            &quot;Partially Settled&quot;
+        ),
+        ISPICKVAL(
+            Compensation_Status__c,
+            &quot;Settled&quot;
+        )
+    ),
+    OR(
+        ISBLANK(TEXT(Payment_Method__c)),
+        ISBLANK(TRIM(Settlement_Reference__c)),
+        ISBLANK(Settlement_Date__c)
+    )
+)</errorConditionFormula>
+    <errorMessage>Payment Method, Settlement Reference and Settlement Date are required when recording compensation settlement.</errorMessage>
+</ValidationRule>

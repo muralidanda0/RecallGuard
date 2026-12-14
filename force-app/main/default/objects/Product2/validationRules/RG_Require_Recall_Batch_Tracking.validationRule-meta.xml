@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Recall_Batch_Tracking</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    OR(
+        NOT(ISBLANK(Manufacturer__c)),
+        NOT(ISBLANK(TEXT(Product_Category__c)))
+    ),
+    Recall_Eligible__c,
+    NOT(Batch_Tracking_Required__c)
+)</errorConditionFormula>
+    <errorDisplayField>Batch_Tracking_Required__c</errorDisplayField>
+    <errorMessage>Batch Tracking Required must be enabled for recall-eligible products.</errorMessage>
+</ValidationRule>

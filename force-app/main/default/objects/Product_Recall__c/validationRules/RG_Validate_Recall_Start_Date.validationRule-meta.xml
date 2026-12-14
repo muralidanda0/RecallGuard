@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Validate_Recall_Start_Date</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    AND(
+        OR(
+            ISPICKVAL(Recall_Status__c, &quot;Initiated&quot;),
+            ISPICKVAL(
+                Recall_Status__c,
+                &quot;Notification In Progress&quot;
+            ),
+            ISPICKVAL(
+                Recall_Status__c,
+                &quot;Recovery In Progress&quot;
+            ),
+            ISPICKVAL(Recall_Status__c, &quot;Under Review&quot;),
+            ISPICKVAL(Recall_Status__c, &quot;Completed&quot;),
+            ISPICKVAL(Recall_Status__c, &quot;Closed&quot;)
+        ),
+        ISBLANK(Recall_Start_Date__c)
+    ),
+    AND(
+        NOT(ISBLANK(Recall_Start_Date__c)),
+        OR(
+            Recall_Start_Date__c &gt; TODAY(),
+            AND(
+                NOT(ISBLANK(Initiation_Date__c)),
+                Recall_Start_Date__c &lt; Initiation_Date__c
+            )
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Recall_Start_Date__c</errorDisplayField>
+    <errorMessage>Recall Start Date is required during execution and cannot precede Initiation Date or be in the future.</errorMessage>
+</ValidationRule>

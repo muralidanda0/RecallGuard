@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Mobile_Messaging</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    Recall_Notification_Enabled__c,
+    OR(
+        ISPICKVAL(Preferred_Communication__c, &quot;SMS&quot;),
+        ISPICKVAL(Preferred_Communication__c, &quot;WhatsApp&quot;)
+    ),
+    ISBLANK(MobilePhone)
+)</errorConditionFormula>
+    <errorDisplayField>MobilePhone</errorDisplayField>
+    <errorMessage>Mobile Phone is required for SMS or WhatsApp recall notifications.</errorMessage>
+</ValidationRule>

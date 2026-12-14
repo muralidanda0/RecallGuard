@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Recovery_Verification</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(Recovery_Status__c, &quot;Verified&quot;),
+        ISPICKVAL(Recovery_Status__c, &quot;Awaiting Disposition&quot;),
+        ISPICKVAL(Recovery_Status__c, &quot;Completed&quot;),
+        Verified_Quantity__c &gt; 0
+    ),
+    ISBLANK(Verification_Date__c)
+)</errorConditionFormula>
+    <errorDisplayField>Verification_Date__c</errorDisplayField>
+    <errorMessage>Verification Date is required before confirming recovery verification.</errorMessage>
+</ValidationRule>

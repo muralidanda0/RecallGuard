@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Contact_Role</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    OR(
+        NOT(ISBLANK(TEXT(Account.Partner_Type__c))),
+        Primary_Quality_Contact__c,
+        Recall_Notification_Enabled__c
+    ),
+    ISBLANK(TEXT(Contact_Role__c))
+)</errorConditionFormula>
+    <errorDisplayField>Contact_Role__c</errorDisplayField>
+    <errorMessage>Select a Contact Role for this RecallGuard contact.</errorMessage>
+</ValidationRule>

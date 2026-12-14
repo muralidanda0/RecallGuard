@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Customer_Notification</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(TEXT(Complaint_Category__c))),
+    ISPICKVAL(Status, &quot;Closed&quot;),
+    NOT(ISBLANK(ContactId)),
+    NOT(Customer_Notified__c)
+)</errorConditionFormula>
+    <errorDisplayField>Customer_Notified__c</errorDisplayField>
+    <errorMessage>Notify the customer before closing this quality complaint.</errorMessage>
+</ValidationRule>

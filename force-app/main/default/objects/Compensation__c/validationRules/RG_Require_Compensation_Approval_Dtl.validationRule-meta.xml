@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Compensation_Approval_Dtl</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Approval_Status__c, &quot;Approved&quot;),
+    OR(
+        ISBLANK(Approved_By__c),
+        ISBLANK(Approval_Date__c)
+    )
+)</errorConditionFormula>
+    <errorMessage>Approved By and Approval Date are required for approved compensation requests.</errorMessage>
+</ValidationRule>

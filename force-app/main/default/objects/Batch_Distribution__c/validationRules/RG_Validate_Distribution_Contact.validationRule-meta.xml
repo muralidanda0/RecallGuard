@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Validate_Distribution_Contact</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Distribution_Contact__c)),
+    NOT(ISBLANK(Distributor__c)),
+    Distribution_Contact__r.AccountId &lt;&gt; Distributor__c
+)</errorConditionFormula>
+    <errorDisplayField>Distribution_Contact__c</errorDisplayField>
+    <errorMessage>Distribution Contact must belong to the selected Distributor Account.</errorMessage>
+</ValidationRule>

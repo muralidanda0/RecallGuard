@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Prevent_Active_Item_Cancellation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(
+        Recall_Item_Status__c,
+        &quot;Cancelled&quot;
+    ),
+    OR(
+        BLANKVALUE(Recovered_Quantity__c, 0) &gt; 0,
+        BLANKVALUE(Quarantined_Quantity__c, 0) &gt; 0,
+        BLANKVALUE(Disposed_Quantity__c, 0) &gt; 0,
+        AND(
+            NOT(ISNEW()),
+            OR(
+                BLANKVALUE(
+                    PRIORVALUE(Recovered_Quantity__c),
+                    0
+                ) &gt; 0,
+                BLANKVALUE(
+                    PRIORVALUE(Quarantined_Quantity__c),
+                    0
+                ) &gt; 0,
+                BLANKVALUE(
+                    PRIORVALUE(Disposed_Quantity__c),
+                    0
+                ) &gt; 0
+            )
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Recall_Item_Status__c</errorDisplayField>
+    <errorMessage>Recall items containing recovery, quarantine or disposal activities cannot be cancelled directly.</errorMessage>
+</ValidationRule>

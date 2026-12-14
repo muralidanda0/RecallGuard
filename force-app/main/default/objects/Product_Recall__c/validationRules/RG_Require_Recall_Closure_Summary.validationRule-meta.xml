@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Recall_Closure_Summary</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(Recall_Status__c, &quot;Completed&quot;),
+        ISPICKVAL(Recall_Status__c, &quot;Closed&quot;)
+    ),
+    LEN(Closure_Summary__c) = 0
+)</errorConditionFormula>
+    <errorDisplayField>Closure_Summary__c</errorDisplayField>
+    <errorMessage>Provide a Closure Summary documenting the recovery outcome, remaining quantities and final corrective actions before completing or closing the recall.</errorMessage>
+</ValidationRule>

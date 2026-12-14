@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Prevent_Excess_Distribution</fullName>
+    <active>true</active>
+    <errorConditionFormula>BLANKVALUE(Distributed_Quantity__c, 0)
+&gt;
+BLANKVALUE(Manufactured_Quantity__c, 0)</errorConditionFormula>
+    <errorDisplayField>Distributed_Quantity__c</errorDisplayField>
+    <errorMessage>Distributed Quantity cannot exceed Manufactured Quantity.</errorMessage>
+</ValidationRule>

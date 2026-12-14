@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Block_Unsafe_Batches</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(
+            Quality_Inspection_Status__c,
+            &quot;Failed&quot;
+        ),
+        ISPICKVAL(
+            Batch_Risk_Level__c,
+            &quot;Critical&quot;
+        ),
+        ISPICKVAL(
+            Batch_Status__c,
+            &quot;Recalled&quot;
+        )
+    ),
+    NOT(Distribution_Blocked__c)
+)</errorConditionFormula>
+    <errorDisplayField>Distribution_Blocked__c</errorDisplayField>
+    <errorMessage>Distribution must be blocked for failed-inspection, critical-risk or recalled batches.</errorMessage>
+</ValidationRule>

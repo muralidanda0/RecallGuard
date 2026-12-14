@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Active_Primary_Contact</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    Primary_Quality_Contact__c,
+    NOT(ISPICKVAL(Contact_Status__c, &quot;Active&quot;))
+)</errorConditionFormula>
+    <errorDisplayField>Contact_Status__c</errorDisplayField>
+    <errorMessage>A Primary Quality Contact must have Active status.</errorMessage>
+</ValidationRule>

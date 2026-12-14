@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Action_Closure_Details</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Action_Status__c, &quot;Closed&quot;),
+    OR(
+        ISBLANK(Closure_Date__c),
+        LEN(Closure_Remarks__c) = 0
+    )
+)</errorConditionFormula>
+    <errorMessage>Provide Closure Date and Closure Remarks before closing this corrective action.</errorMessage>
+</ValidationRule>

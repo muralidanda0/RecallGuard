@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Validate_Item_Recovery_Target</fullName>
+    <active>true</active>
+    <errorConditionFormula>BLANKVALUE(Target_Recovery_Quantity__c, 0)
+&gt;
+BLANKVALUE(Affected_Quantity__c, 0)</errorConditionFormula>
+    <errorDisplayField>Target_Recovery_Quantity__c</errorDisplayField>
+    <errorMessage>Target Recovery Quantity cannot exceed Affected Quantity.</errorMessage>
+</ValidationRule>

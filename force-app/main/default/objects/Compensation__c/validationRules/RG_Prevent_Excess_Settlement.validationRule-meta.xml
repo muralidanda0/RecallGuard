@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Prevent_Excess_Settlement</fullName>
+    <active>true</active>
+    <errorConditionFormula>BLANKVALUE(Settled_Amount__c, 0)
+&gt;
+BLANKVALUE(Total_Compensation_Amount__c, 0)</errorConditionFormula>
+    <errorDisplayField>Settled_Amount__c</errorDisplayField>
+    <errorMessage>Settled Amount cannot exceed Total Compensation Amount.</errorMessage>
+</ValidationRule>

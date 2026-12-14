@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Validate_Recall_Recommendation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    Recall_Recommended__c,
+    OR(
+        ISBLANK(ProductId),
+        NOT(Investigation_Required__c)
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Recall_Recommended__c</errorDisplayField>
+    <errorMessage>A Product and mandatory investigation are required before recommending a recall.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Recovery_Completion</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Recovery_Status__c, &quot;Completed&quot;),
+    OR(
+        ISBLANK(TEXT(Disposition_Method__c)),
+        ISPICKVAL(
+            Disposition_Method__c,
+            &quot;Pending Decision&quot;
+        ),
+        ISPICKVAL(
+            Disposition_Method__c,
+            &quot;Quarantine&quot;
+        ),
+        ISBLANK(Disposition_Date__c),
+        LEN(Recovery_Remarks__c) = 0
+    )
+)</errorConditionFormula>
+    <errorMessage>Complete the final disposition details and document the recovery outcome before completing this recovery transaction.</errorMessage>
+</ValidationRule>

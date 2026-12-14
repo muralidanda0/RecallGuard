@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Batch_Number</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISBLANK(TRIM(Batch_Number__c))</errorConditionFormula>
+    <errorDisplayField>Batch_Number__c</errorDisplayField>
+    <errorMessage>Batch Number is required for product traceability.</errorMessage>
+</ValidationRule>

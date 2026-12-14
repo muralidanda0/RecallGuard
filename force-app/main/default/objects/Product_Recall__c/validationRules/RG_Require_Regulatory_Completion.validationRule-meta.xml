@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Regulatory_Completion</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Recall_Status__c, &quot;Closed&quot;),
+    OR(
+        AND(
+            Regulatory_Notification_Required__c,
+            NOT(
+                ISPICKVAL(
+                    Regulatory_Notification_Status__c,
+                    &quot;Completed&quot;
+                )
+            )
+        ),
+        AND(
+            NOT(Regulatory_Notification_Required__c),
+            NOT(
+                ISPICKVAL(
+                    Regulatory_Notification_Status__c,
+                    &quot;Not Required&quot;
+                )
+            )
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Regulatory_Notification_Status__c</errorDisplayField>
+    <errorMessage>Complete the required regulatory notification activities or document that notification is not required before closing the recall.</errorMessage>
+</ValidationRule>

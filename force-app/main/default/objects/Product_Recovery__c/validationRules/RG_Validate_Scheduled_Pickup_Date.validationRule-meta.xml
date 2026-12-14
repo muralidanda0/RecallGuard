@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Validate_Scheduled_Pickup_Date</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    AND(
+        ISPICKVAL(Recovery_Status__c, &quot;Pickup Scheduled&quot;),
+        ISBLANK(Scheduled_Pickup_Date__c)
+    ),
+    AND(
+        NOT(ISBLANK(Scheduled_Pickup_Date__c)),
+        NOT(ISBLANK(Recovery_Request_Date__c)),
+        Scheduled_Pickup_Date__c &lt;
+        Recovery_Request_Date__c
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Scheduled_Pickup_Date__c</errorDisplayField>
+    <errorMessage>Scheduled Pickup Date is required for scheduled recoveries and cannot precede Recovery Request Date.</errorMessage>
+</ValidationRule>

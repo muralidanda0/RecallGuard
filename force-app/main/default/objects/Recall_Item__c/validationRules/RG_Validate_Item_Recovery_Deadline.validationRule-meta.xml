@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Validate_Item_Recovery_Deadline</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    AND(
+        OR(
+            ISPICKVAL(
+                Recall_Item_Status__c,
+                &quot;Recovery In Progress&quot;
+            ),
+            ISPICKVAL(
+                Recall_Item_Status__c,
+                &quot;Partially Recovered&quot;
+            )
+        ),
+        Target_Recovery_Quantity__c &gt; 0,
+        ISBLANK(Recovery_Deadline__c)
+    ),
+    AND(
+        NOT(ISBLANK(Recovery_Deadline__c)),
+        NOT(ISBLANK(Product_Recall__c)),
+        OR(
+            AND(
+                NOT(ISBLANK(
+                    Product_Recall__r.Initiation_Date__c
+                )),
+                Recovery_Deadline__c &lt;
+                Product_Recall__r.Initiation_Date__c
+            ),
+            AND(
+                NOT(ISBLANK(
+                    Product_Recall__r.Recall_Start_Date__c
+                )),
+                Recovery_Deadline__c &lt;
+                Product_Recall__r.Recall_Start_Date__c
+            )
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Recovery_Deadline__c</errorDisplayField>
+    <errorMessage>Recovery Deadline is required for active recovery operations and cannot precede the parent recall&apos;s initiation or start date.</errorMessage>
+</ValidationRule>

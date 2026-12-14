@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Validate_Recovery_Product</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Recall_Item__c)),
+    NOT(ISBLANK(Batch_Distribution__c)),
+    Recall_Item__r.Product__r.Id &lt;&gt;
+    Batch_Distribution__r.Product_Batch__r.Product__r.Id
+)</errorConditionFormula>
+    <errorDisplayField>Batch_Distribution__c</errorDisplayField>
+    <errorMessage>The selected Batch Distribution must belong to the Product associated with this recall.</errorMessage>
+</ValidationRule>

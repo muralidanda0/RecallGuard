@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Complaint_Classification</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  OR(
+    NOT(ISBLANK(TEXT(Product__c))),
+    NOT(ISBLANK(Product_Batch__c)),
+    NOT(ISBLANK(Batch_Distribution__c)),
+    NOT(ISBLANK(TEXT(Complaint_Category__c))),
+    NOT(ISBLANK(TEXT(Complaint_Severity__c))),
+    Safety_Incident__c,
+    Injury_Reported__c,
+    Investigation_Required__c,
+    Recall_Recommended__c
+  ),
+  OR(
+    ISBLANK(TEXT(Complaint_Category__c)),
+    ISBLANK(TEXT(Complaint_Severity__c))
+  )
+)</errorConditionFormula>
+    <errorMessage>Complaint Category and Complaint Severity are required for quality complaints.</errorMessage>
+</ValidationRule>

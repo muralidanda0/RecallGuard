@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Shelf_Life_Expiry</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Product__c)),
+    Product__r.Shelf_Life_Days__c &gt; 0,
+    ISBLANK(Expiry_Date__c)
+)</errorConditionFormula>
+    <errorDisplayField>Expiry_Date__c</errorDisplayField>
+    <errorMessage>Expiry Date is required for products with a defined shelf life.</errorMessage>
+</ValidationRule>

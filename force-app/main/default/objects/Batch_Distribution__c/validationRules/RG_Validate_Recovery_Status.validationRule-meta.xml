@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Validate_Recovery_Status</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    AND(
+        ISPICKVAL(
+            Distribution_Status__c,
+            &quot;Fully Recovered&quot;
+        ),
+        Recovered_Quantity__c &lt;&gt; Distributed_Quantity__c
+    ),
+    AND(
+        ISPICKVAL(
+            Distribution_Status__c,
+            &quot;Partially Recovered&quot;
+        ),
+        OR(
+            Recovered_Quantity__c &lt;= 0,
+            Recovered_Quantity__c &gt;= Distributed_Quantity__c
+        )
+    ),
+    AND(
+        Recovered_Quantity__c &gt; 0,
+        Recovered_Quantity__c &lt; Distributed_Quantity__c,
+        NOT(
+            ISPICKVAL(
+                Distribution_Status__c,
+                &quot;Partially Recovered&quot;
+            )
+        )
+    ),
+    AND(
+        Distributed_Quantity__c &gt; 0,
+        Recovered_Quantity__c = Distributed_Quantity__c,
+        NOT(
+            ISPICKVAL(
+                Distribution_Status__c,
+                &quot;Fully Recovered&quot;
+            )
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Distribution_Status__c</errorDisplayField>
+    <errorMessage>Distribution Status must match the recovered quantity. Select Partially Recovered or Fully Recovered as applicable.</errorMessage>
+</ValidationRule>

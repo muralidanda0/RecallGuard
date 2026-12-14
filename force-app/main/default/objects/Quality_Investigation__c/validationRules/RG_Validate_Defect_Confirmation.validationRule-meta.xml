@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Validate_Defect_Confirmation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    BLANKVALUE(Confirmed_Defective_Quantity__c, 0) &gt; 0,
+    NOT(Defect_Confirmed__c)
+)</errorConditionFormula>
+    <errorDisplayField>Defect_Confirmed__c</errorDisplayField>
+    <errorMessage>Select Defect Confirmed before recording a confirmed defective quantity.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Root_Cause_Description</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(TEXT(Root_Cause_Category__c))),
+    NOT(ISPICKVAL(Root_Cause_Category__c, &quot;Not Identified&quot;)),
+    LEN(Root_Cause_Description__c) = 0
+)</errorConditionFormula>
+    <errorDisplayField>Root_Cause_Description__c</errorDisplayField>
+    <errorMessage>Provide a Root Cause Description when a root cause category has been identified.</errorMessage>
+</ValidationRule>

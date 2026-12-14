@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Complaint_Category__c</fullName>
+    <label>Complaint Category</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Manufacturing Defect</fullName>
+                <default>false</default>
+                <label>Manufacturing Defect</label>
+            </value>
+            <value>
+                <fullName>Packaging Defect</fullName>
+                <default>false</default>
+                <label>Packaging Defect</label>
+            </value>
+            <value>
+                <fullName>Labelling Error</fullName>
+                <default>false</default>
+                <label>Labelling Error</label>
+            </value>
+            <value>
+                <fullName>Contamination</fullName>
+                <default>false</default>
+                <label>Contamination</label>
+            </value>
+            <value>
+                <fullName>Product Damage</fullName>
+                <default>false</default>
+                <label>Product Damage</label>
+            </value>
+            <value>
+                <fullName>Expired Product</fullName>
+                <default>false</default>
+                <label>Expired Product</label>
+            </value>
+            <value>
+                <fullName>Performance Failure</fullName>
+                <default>false</default>
+                <label>Performance Failure</label>
+            </value>
+            <value>
+                <fullName>Incorrect Composition</fullName>
+                <default>false</default>
+                <label>Incorrect Composition</label>
+            </value>
+            <value>
+                <fullName>Storage Issue</fullName>
+                <default>false</default>
+                <label>Storage Issue</label>
+            </value>
+            <value>
+                <fullName>Safety Concern</fullName>
+                <default>false</default>
+                <label>Safety Concern</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

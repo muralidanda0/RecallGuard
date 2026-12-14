@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Expense_Description</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISPICKVAL(Expense_Status__c, &quot;Draft&quot;)),
+    NOT(ISPICKVAL(Expense_Status__c, &quot;Cancelled&quot;)),
+    LEN(Expense_Description__c) = 0
+)</errorConditionFormula>
+    <errorDisplayField>Expense_Description__c</errorDisplayField>
+    <errorMessage>Provide an Expense Description before submitting this expense for approval.</errorMessage>
+</ValidationRule>

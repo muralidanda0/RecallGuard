@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Investigation_Findings</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(Investigation_Status__c, &quot;Under Review&quot;),
+        ISPICKVAL(Investigation_Status__c, &quot;Completed&quot;)
+    ),
+    LEN(Investigation_Findings__c) = 0
+)</errorConditionFormula>
+    <errorDisplayField>Investigation_Findings__c</errorDisplayField>
+    <errorMessage>Document the Investigation Findings before submitting the investigation for review or completion.</errorMessage>
+</ValidationRule>

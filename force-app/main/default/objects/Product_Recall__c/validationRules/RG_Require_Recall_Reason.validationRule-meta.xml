@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Recall_Reason</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISPICKVAL(Recall_Status__c, &quot;Draft&quot;)),
+    NOT(ISPICKVAL(Recall_Status__c, &quot;Cancelled&quot;)),
+    LEN(Recall_Reason__c) = 0
+)</errorConditionFormula>
+    <errorDisplayField>Recall_Reason__c</errorDisplayField>
+    <errorMessage>Provide a Recall Reason before proceeding with the recall.</errorMessage>
+</ValidationRule>

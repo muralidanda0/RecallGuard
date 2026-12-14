@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Product_Classification</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    OR(
+        NOT(ISBLANK(Manufacturer__c)),
+        NOT(ISBLANK(TEXT(Product_Category__c)))
+    ),
+    IsActive,
+    OR(
+        ISBLANK(TEXT(Product_Category__c)),
+        ISBLANK(TEXT(Unit_of_Measure__c)),
+        ISBLANK(TEXT(Product_Risk_Level__c))
+    )
+)</errorConditionFormula>
+    <errorMessage>Product Category, Unit of Measure and Product Risk Level are required for active products.</errorMessage>
+</ValidationRule>
