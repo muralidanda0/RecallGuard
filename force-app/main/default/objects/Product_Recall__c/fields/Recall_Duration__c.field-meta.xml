@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Recall_Duration__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+    ISBLANK(Recall_Start_Date__c),
+    NULL,
+    IF(
+        ISBLANK(Actual_Completion_Date__c),
+        TODAY() - Recall_Start_Date__c,
+        Actual_Completion_Date__c -
+        Recall_Start_Date__c
+    )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Recall Duration</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Recall_Overdue__c</fullName>
+    <formula>AND(
+    NOT(ISBLANK(Target_Completion_Date__c)),
+    TODAY() &gt; Target_Completion_Date__c,
+    OR(
+        ISPICKVAL(Recall_Status__c, &quot;Approved&quot;),
+        ISPICKVAL(Recall_Status__c, &quot;Initiated&quot;),
+        ISPICKVAL(
+            Recall_Status__c,
+            &quot;Notification In Progress&quot;
+        ),
+        ISPICKVAL(
+            Recall_Status__c,
+            &quot;Recovery In Progress&quot;
+        ),
+        ISPICKVAL(Recall_Status__c, &quot;Under Review&quot;)
+    )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Recall Overdue</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

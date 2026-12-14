@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Eligible_Quantity__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+    AND(
+        NOT(ISPICKVAL(
+            Product_Recovery__r.Recovery_Status__c,
+            &quot;Cancelled&quot;
+        )),
+        OR(
+            ISPICKVAL(
+                Product_Recovery__r.Verification_Status__c,
+                &quot;Verified&quot;
+            ),
+            ISPICKVAL(
+                Product_Recovery__r.Verification_Status__c,
+                &quot;Partially Verified&quot;
+            )
+        )
+    ),
+    Product_Recovery__r.Verified_Quantity__c,
+    0
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Eligible Quantity</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>3</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

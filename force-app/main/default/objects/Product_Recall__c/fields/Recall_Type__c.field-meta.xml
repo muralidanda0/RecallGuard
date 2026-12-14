@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Recall_Type__c</fullName>
+    <label>Recall Type</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Partial Batch Recall</fullName>
+                <default>true</default>
+                <label>Partial Batch Recall</label>
+            </value>
+            <value>
+                <fullName>Full Batch Recall</fullName>
+                <default>false</default>
+                <label>Full Batch Recall</label>
+            </value>
+            <value>
+                <fullName>Multiple Batch Recall</fullName>
+                <default>false</default>
+                <label>Multiple Batch Recall</label>
+            </value>
+            <value>
+                <fullName>Product-Wide Recall</fullName>
+                <default>false</default>
+                <label>Product-Wide Recall</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

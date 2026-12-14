@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Recall_Item__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <label>Recall Item</label>
+    <referenceTo>Product_Recall__c</referenceTo>
+    <relationshipLabel>Product Recoveries</relationshipLabel>
+    <relationshipName>Product_Recoveries</relationshipName>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

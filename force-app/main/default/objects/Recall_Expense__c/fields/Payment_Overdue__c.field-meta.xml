@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Overdue__c</fullName>
+    <formula>AND(
+    NOT(ISBLANK(Payment_Due_Date__c)),
+    TODAY() &gt; Payment_Due_Date__c,
+    Outstanding_Amount__c &gt; 0,
+    ISPICKVAL(Approval_Status__c, &quot;Approved&quot;),
+    NOT(ISPICKVAL(Expense_Status__c, &quot;Cancelled&quot;)),
+    NOT(ISPICKVAL(Expense_Status__c, &quot;Paid&quot;)),
+    NOT(ISPICKVAL(Expense_Status__c, &quot;Rejected&quot;))
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Payment Overdue</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Recommended_Action__c</fullName>
+    <label>Recommended Action</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pending Assessment</fullName>
+                <default>true</default>
+                <label>Pending Assessment</label>
+            </value>
+            <value>
+                <fullName>No Action Required</fullName>
+                <default>false</default>
+                <label>No Action Required</label>
+            </value>
+            <value>
+                <fullName>Additional Testing</fullName>
+                <default>false</default>
+                <label>Additional Testing</label>
+            </value>
+            <value>
+                <fullName>Customer Replacement</fullName>
+                <default>false</default>
+                <label>Customer Replacement</label>
+            </value>
+            <value>
+                <fullName>Process Correction</fullName>
+                <default>false</default>
+                <label>Process Correction</label>
+            </value>
+            <value>
+                <fullName>Supplier Corrective Action</fullName>
+                <default>false</default>
+                <label>Supplier Corrective Action</label>
+            </value>
+            <value>
+                <fullName>Batch Quarantine</fullName>
+                <default>false</default>
+                <label>Batch Quarantine</label>
+            </value>
+            <value>
+                <fullName>Partial Batch Recall</fullName>
+                <default>false</default>
+                <label>Partial Batch Recall</label>
+            </value>
+            <value>
+                <fullName>Full Batch Recall</fullName>
+                <default>false</default>
+                <label>Full Batch Recall</label>
+            </value>
+            <value>
+                <fullName>Product-Wide Recall</fullName>
+                <default>false</default>
+                <label>Product-Wide Recall</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

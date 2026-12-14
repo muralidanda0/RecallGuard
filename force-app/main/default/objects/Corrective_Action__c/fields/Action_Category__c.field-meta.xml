@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Action_Category__c</fullName>
+    <label>Action Category</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Manufacturing Process Improvement</fullName>
+                <default>false</default>
+                <label>Manufacturing Process Improvement</label>
+            </value>
+            <value>
+                <fullName>Equipment Maintenance</fullName>
+                <default>false</default>
+                <label>Equipment Maintenance</label>
+            </value>
+            <value>
+                <fullName>Employee Training</fullName>
+                <default>false</default>
+                <label>Employee Training</label>
+            </value>
+            <value>
+                <fullName>Supplier Improvement</fullName>
+                <default>false</default>
+                <label>Supplier Improvement</label>
+            </value>
+            <value>
+                <fullName>Quality Control Improvement</fullName>
+                <default>false</default>
+                <label>Quality Control Improvement</label>
+            </value>
+            <value>
+                <fullName>Packaging Improvement</fullName>
+                <default>false</default>
+                <label>Packaging Improvement</label>
+            </value>
+            <value>
+                <fullName>Storage Improvement</fullName>
+                <default>false</default>
+                <label>Storage Improvement</label>
+            </value>
+            <value>
+                <fullName>Transportation Improvement</fullName>
+                <default>false</default>
+                <label>Transportation Improvement</label>
+            </value>
+            <value>
+                <fullName>Documentation Update</fullName>
+                <default>false</default>
+                <label>Documentation Update</label>
+            </value>
+            <value>
+                <fullName>Safety Improvement</fullName>
+                <default>false</default>
+                <label>Safety Improvement</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

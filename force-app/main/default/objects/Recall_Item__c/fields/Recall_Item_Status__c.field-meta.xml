@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Recall_Item_Status__c</fullName>
+    <label>Recall Item Status</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pending</fullName>
+                <default>true</default>
+                <label>Pending</label>
+            </value>
+            <value>
+                <fullName>Quarantined</fullName>
+                <default>false</default>
+                <label>Quarantined</label>
+            </value>
+            <value>
+                <fullName>Recovery In Progress</fullName>
+                <default>false</default>
+                <label>Recovery In Progress</label>
+            </value>
+            <value>
+                <fullName>Partially Recovered</fullName>
+                <default>false</default>
+                <label>Partially Recovered</label>
+            </value>
+            <value>
+                <fullName>Fully Recovered</fullName>
+                <default>false</default>
+                <label>Fully Recovered</label>
+            </value>
+            <value>
+                <fullName>Awaiting Disposal</fullName>
+                <default>false</default>
+                <label>Awaiting Disposal</label>
+            </value>
+            <value>
+                <fullName>Disposed</fullName>
+                <default>false</default>
+                <label>Disposed</label>
+            </value>
+            <value>
+                <fullName>Completed</fullName>
+                <default>false</default>
+                <label>Completed</label>
+            </value>
+            <value>
+                <fullName>Cancelled</fullName>
+                <default>false</default>
+                <label>Cancelled</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

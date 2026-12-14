@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Disposition_Method__c</fullName>
+    <label>Disposition Method</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pending Decision</fullName>
+                <default>true</default>
+                <label>Pending Decision</label>
+            </value>
+            <value>
+                <fullName>Quarantine</fullName>
+                <default>false</default>
+                <label>Quarantine</label>
+            </value>
+            <value>
+                <fullName>Authorized Destruction</fullName>
+                <default>false</default>
+                <label>Authorized Destruction</label>
+            </value>
+            <value>
+                <fullName>Return to Manufacturer</fullName>
+                <default>false</default>
+                <label>Return to Manufacturer</label>
+            </value>
+            <value>
+                <fullName>Authorized Rework</fullName>
+                <default>false</default>
+                <label>Authorized Rework</label>
+            </value>
+            <value>
+                <fullName>Authorized Recycling</fullName>
+                <default>false</default>
+                <label>Authorized Recycling</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

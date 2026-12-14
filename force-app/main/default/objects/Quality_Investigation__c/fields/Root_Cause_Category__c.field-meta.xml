@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Root_Cause_Category__c</fullName>
+    <label>Root Cause Category</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Not Identified</fullName>
+                <default>true</default>
+                <label>Not Identified</label>
+            </value>
+            <value>
+                <fullName>Raw Material Defect</fullName>
+                <default>false</default>
+                <label>Raw Material Defect</label>
+            </value>
+            <value>
+                <fullName>Manufacturing Process Failure</fullName>
+                <default>false</default>
+                <label>Manufacturing Process Failure</label>
+            </value>
+            <value>
+                <fullName>Equipment Failure</fullName>
+                <default>false</default>
+                <label>Equipment Failure</label>
+            </value>
+            <value>
+                <fullName>Human Error</fullName>
+                <default>false</default>
+                <label>Human Error</label>
+            </value>
+            <value>
+                <fullName>Supplier Quality Issue</fullName>
+                <default>false</default>
+                <label>Supplier Quality Issue</label>
+            </value>
+            <value>
+                <fullName>Packaging Failure</fullName>
+                <default>false</default>
+                <label>Packaging Failure</label>
+            </value>
+            <value>
+                <fullName>Storage Failure</fullName>
+                <default>false</default>
+                <label>Storage Failure</label>
+            </value>
+            <value>
+                <fullName>Transportation Damage</fullName>
+                <default>false</default>
+                <label>Transportation Damage</label>
+            </value>
+            <value>
+                <fullName>Quality Control Failure</fullName>
+                <default>false</default>
+                <label>Quality Control Failure</label>
+            </value>
+            <value>
+                <fullName>Design Defect</fullName>
+                <default>false</default>
+                <label>Design Defect</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

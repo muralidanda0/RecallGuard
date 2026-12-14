@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Settlement_Overdue__c</fullName>
+    <formula>AND(
+    NOT(ISBLANK(Settlement_Due_Date__c)),
+    TODAY() &gt; Settlement_Due_Date__c,
+    Outstanding_Amount__c &gt; 0,
+    ISPICKVAL(Approval_Status__c, &quot;Approved&quot;),
+    NOT(ISPICKVAL(
+        Compensation_Status__c,
+        &quot;Cancelled&quot;
+    )),
+    NOT(ISPICKVAL(
+        Compensation_Status__c,
+        &quot;Settled&quot;
+    ))
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Settlement Overdue</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Condition__c</fullName>
+    <label>Product Condition</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Not Inspected</fullName>
+                <default>true</default>
+                <label>Not Inspected</label>
+            </value>
+            <value>
+                <fullName>Unopened</fullName>
+                <default>false</default>
+                <label>Unopened</label>
+            </value>
+            <value>
+                <fullName>Opened</fullName>
+                <default>false</default>
+                <label>Opened</label>
+            </value>
+            <value>
+                <fullName>Damaged</fullName>
+                <default>false</default>
+                <label>Damaged</label>
+            </value>
+            <value>
+                <fullName>Contaminated</fullName>
+                <default>false</default>
+                <label>Contaminated</label>
+            </value>
+            <value>
+                <fullName>Expired</fullName>
+                <default>false</default>
+                <label>Expired</label>
+            </value>
+            <value>
+                <fullName>Partially Damaged</fullName>
+                <default>false</default>
+                <label>Partially Damaged</label>
+            </value>
+            <value>
+                <fullName>Mixed Condition</fullName>
+                <default>false</default>
+                <label>Mixed Condition</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
