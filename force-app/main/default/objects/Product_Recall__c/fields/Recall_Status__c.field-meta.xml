@@ -3,7 +3,7 @@
     <fullName>Recall_Status__c</fullName>
     <label>Recall Status</label>
     <required>true</required>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Picklist</type>
     <valueSet>

@@ -3,7 +3,7 @@
     <fullName>Defect_Confirmed__c</fullName>
     <defaultValue>false</defaultValue>
     <label>Defect Confirmed</label>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Checkbox</type>
 </CustomField>

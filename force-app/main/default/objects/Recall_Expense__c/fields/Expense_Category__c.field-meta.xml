@@ -3,7 +3,7 @@
     <fullName>Expense_Category__c</fullName>
     <label>Expense Category</label>
     <required>true</required>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Picklist</type>
     <valueSet>

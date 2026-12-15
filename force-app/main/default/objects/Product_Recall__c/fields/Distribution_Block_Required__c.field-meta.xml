@@ -3,7 +3,7 @@
     <fullName>Distribution_Block_Required__c</fullName>
     <defaultValue>false</defaultValue>
     <label>Distribution_Block_Required</label>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Checkbox</type>
 </CustomField>
