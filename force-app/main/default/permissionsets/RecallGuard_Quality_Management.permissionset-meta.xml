@@ -532,6 +532,11 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
+        <editable>true</editable>
+        <field>Product_Recall__c.Actual_Recall_Cost__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
         <editable>false</editable>
         <field>Product_Recall__c.Approval_Date__c</field>
         <readable>true</readable>
@@ -549,6 +554,11 @@
     <fieldPermissions>
         <editable>true</editable>
         <field>Product_Recall__c.Distribution_Block_Required__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Product_Recall__c.Estimated_Financial_Exposure__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -804,6 +814,11 @@
     <fieldPermissions>
         <editable>false</editable>
         <field>Recall_Item__c.Recovery_Percentage__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Recall_Item__c.Unit_Manufacturing_Cost__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <hasActivationRequired>false</hasActivationRequired>

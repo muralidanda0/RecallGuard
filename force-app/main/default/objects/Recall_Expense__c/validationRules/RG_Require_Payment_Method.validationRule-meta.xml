@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Payment_Method</fullName>
+    <active>true</active>
+    <description>Preserves required value after enabling field-level confidentiality.</description>
+    <errorConditionFormula>ISBLANK(TEXT(Payment_Method__c))</errorConditionFormula>
+    <errorMessage>Payment Method is required. Contact your administrator if you cannot supply it.</errorMessage>
+</ValidationRule>

@@ -3,7 +3,7 @@
     <fullName>Unit_Compensation_Rate__c</fullName>
     <label>Unit Compensation Rate</label>
     <precision>18</precision>
-    <required>true</required>
+    <required>false</required>
     <scale>2</scale>
     <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>

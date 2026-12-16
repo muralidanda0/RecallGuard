@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Require_Estimated_Financial_Exposure</fullName>
+    <active>true</active>
+    <description>Preserves required value after enabling field-level confidentiality.</description>
+    <errorConditionFormula>ISBLANK(Estimated_Financial_Exposure__c)</errorConditionFormula>
+    <errorMessage>Estimated_Financial_Exposure is required. Contact your administrator if you cannot supply it.</errorMessage>
+</ValidationRule>

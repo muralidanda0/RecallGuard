@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Restrict_Action_Effectiveness</fullName>
+    <active>true</active>
+    <description>Restricts protected field changes to explicitly authorized users. Preserves standard creation defaults.</description>
+    <errorConditionFormula>AND(NOT($Permission.RG_Auth_Action_Effectiveness), OR(AND(ISNEW(), NOT(ISPICKVAL(Effectiveness_Status__c, &quot;Not Evaluated&quot;))), AND(NOT(ISNEW()), ISCHANGED(Effectiveness_Status__c))))</errorConditionFormula>
+    <errorMessage>Only authorized users may set or change these protected values.</errorMessage>
+</ValidationRule>

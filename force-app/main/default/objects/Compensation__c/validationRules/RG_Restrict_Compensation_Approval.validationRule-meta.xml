@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Restrict_Compensation_Approval</fullName>
+    <active>true</active>
+    <description>Restricts protected field changes to explicitly authorized users. Preserves standard creation defaults.</description>
+    <errorConditionFormula>AND(NOT($Permission.RG_Auth_Compensation_Approval), OR(AND(ISNEW(), NOT(ISPICKVAL(Approval_Status__c, &quot;Not Submitted&quot;))), AND(NOT(ISNEW()), ISCHANGED(Approval_Status__c))))</errorConditionFormula>
+    <errorMessage>Only authorized users may set or change these protected values.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Restrict_Investigation_Risk</fullName>
+    <active>true</active>
+    <description>Restricts protected field changes to explicitly authorized users. Preserves standard creation defaults.</description>
+    <errorConditionFormula>AND(NOT($Permission.RG_Auth_Investigation_Risk), OR(AND(ISNEW(), NOT(ISPICKVAL(Investigation_Risk_Level__c, &quot;Not Assessed&quot;))), AND(NOT(ISNEW()), ISCHANGED(Investigation_Risk_Level__c))))</errorConditionFormula>
+    <errorMessage>Only authorized users may set or change these protected values.</errorMessage>
+</ValidationRule>

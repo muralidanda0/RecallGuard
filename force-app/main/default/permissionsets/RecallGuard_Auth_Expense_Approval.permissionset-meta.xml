@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>RG_Auth_Expense_Approval</name>
+    </customPermissions>
+    <description>Explicit authorization only; no CRUD, FLS or user assignment.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>RecallGuard Expense Approval Authorization</label>
+</PermissionSet>
