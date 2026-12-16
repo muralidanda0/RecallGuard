@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>RecallGuard_Case_Support_to_Quality</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Provides Quality personnel with read-only access to customer complaints owned by RecallGuard Customer Support users.</description>
+        <label>RecallGuard Case Support to Quality</label>
+        <sharedTo>
+            <roleAndSubordinatesInternal>RecallGuard_Quality_Manager</roleAndSubordinatesInternal>
+        </sharedTo>
+        <sharedFrom>
+            <role>RecallGuard_Customer_Support_Executive</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>
