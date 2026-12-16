@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>RG_Distribution_To_Quality</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Read-only operational access for RecallGuard.</description>
+        <label>RecallGuard Distribution to Quality</label>
+        <sharedTo>
+            <roleAndSubordinatesInternal>RecallGuard_Quality_Manager</roleAndSubordinatesInternal>
+        </sharedTo>
+        <sharedFrom>
+            <role>RecallGuard_Warehouse_Manager</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>RG_Distribution_To_Support_Finance</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Read-only operational access for RecallGuard.</description>
+        <label>RecallGuard Distribution to Support Finance</label>
+        <sharedTo>
+            <group>RecallGuard_Support_and_Finance</group>
+        </sharedTo>
+        <sharedFrom>
+            <role>RecallGuard_Warehouse_Manager</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

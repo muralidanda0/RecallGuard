@@ -1,9 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
     <sharingOwnerRules>
-        <fullName>RecallGuard_Recovery_Warehouse_to_Quality</fullName>
+        <fullName>RG_Recovery_To_Support_Finance</fullName>
         <accessLevel>Read</accessLevel>
-        <description>Provides Quality personnel with read-only access to product recovery records managed by RecallGuard Warehouse Managers.</description>
+        <description>Read-only operational access for RecallGuard.</description>
+        <label>RecallGuard Recovery to Support Finance</label>
+        <sharedTo>
+            <group>RecallGuard_Support_and_Finance</group>
+        </sharedTo>
+        <sharedFrom>
+            <role>RecallGuard_Warehouse_Manager</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>RG_Recovery_Warehouse_To_Quality</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Read-only operational access for RecallGuard.</description>
         <label>RecallGuard Recovery Warehouse to Quality</label>
         <sharedTo>
             <roleAndSubordinatesInternal>RecallGuard_Quality_Manager</roleAndSubordinatesInternal>

@@ -1,0 +1,23 @@
+{
+  "groups": [
+    {
+      "apiName": "RecallGuard_Support_and_Finance",
+      "grantAccessUsingHierarchies": true,
+      "label": "RecallGuard Support and Finance",
+      "memberRoleApiNames": [
+        "RecallGuard_Customer_Support_Executive",
+        "RecallGuard_Finance_Manager"
+      ]
+    },
+    {
+      "apiName": "RecallGuard_Recall_Operations",
+      "grantAccessUsingHierarchies": true,
+      "label": "RecallGuard Recall Operations",
+      "memberRoleApiNames": [
+        "RecallGuard_Customer_Support_Executive",
+        "RecallGuard_Warehouse_Manager",
+        "RecallGuard_Finance_Manager"
+      ]
+    }
+  ]
+}

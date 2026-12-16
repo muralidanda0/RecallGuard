@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>RG_Recall_To_Operations</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Read-only operational access for RecallGuard.</description>
+        <label>RecallGuard Recall to Operations</label>
+        <sharedTo>
+            <group>RecallGuard_Recall_Operations</group>
+        </sharedTo>
+        <sharedFrom>
+            <role>RecallGuard_Quality_Manager</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>
