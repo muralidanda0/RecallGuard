@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Combines common application access with quality management, investigation supervision and product recall management permissions.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>RecallGuard Quality Manager Group</label>
+    <permissionSets>RecallGuard_Base_Access</permissionSets>
+    <permissionSets>RecallGuard_Quality_Management</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

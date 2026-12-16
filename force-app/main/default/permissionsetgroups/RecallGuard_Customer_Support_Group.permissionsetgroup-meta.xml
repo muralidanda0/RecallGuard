@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Combines common application access and customer support permissions for authorized complaint management users.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>RecallGuard Customer Support Group</label>
+    <permissionSets>RecallGuard_Base_Access</permissionSets>
+    <permissionSets>RecallGuard_Customer_Support</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

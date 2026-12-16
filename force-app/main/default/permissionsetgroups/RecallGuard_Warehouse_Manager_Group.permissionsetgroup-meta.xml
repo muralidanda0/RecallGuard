@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Combines common application access with product batch, distribution and recalled product recovery permissions.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>RecallGuard Warehouse Manager Group</label>
+    <permissionSets>RecallGuard_Base_Access</permissionSets>
+    <permissionSets>RecallGuard_Warehouse_Operations</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>
