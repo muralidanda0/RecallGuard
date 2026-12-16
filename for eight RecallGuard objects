@@ -1,0 +1,137 @@
+warning: in the working copy of 'force-app/main/default/objects/Account/recordTypes/Distributor.recordType-meta.xml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'force-app/main/default/objects/Account/recordTypes/Manufacturer_Supplier.recordType-meta.xml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'force-app/main/default/objects/Account/recordTypes/Service_Provider.recordType-meta.xml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'force-app/main/default/objects/Case/Case.object-meta.xml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'force-app/main/default/objects/Case/recordTypes/Quality_Complaint.recordType-meta.xml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'force-app/main/default/objects/Case/recordTypes/Safety_Incident.recordType-meta.xml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'force-app/main/default/objects/Compensation__c/Compensation__c.object-meta.xml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'force-app/main/default/objects/Compensation__c/recordTypes/Credit_Note.recordType-meta.xml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'force-app/main/default/objects/Compensation__c/recordTypes/Product_Replacement.recordType-meta.xml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'force-app/main/default/objects/Compensation__c/recordTypes/Refund.recordType-meta.xml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'force-app/main/default/objects/Corrective_Action__c/Corrective_Action__c.object-meta.xml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'force-app/main/default/objects/Product_Batch__c/Product_Batch__c.object-meta.xml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'force-app/main/default/objects/Product_Recall__c/Product_Recall__c.object-meta.xml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'force-app/main/default/objects/Product_Recovery__c/Product_Recovery__c.object-meta.xml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'force-app/main/default/objects/Quality_Investigation__c/Quality_Investigation__c.object-meta.xml', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/force-app/main/default/objects/Account/recordTypes/Distributor.recordType-meta.xml b/force-app/main/default/objects/Account/recordTypes/Distributor.recordType-meta.xml[m
+[1mindex a0466f0..34f15fc 100644[m
+[1m--- a/force-app/main/default/objects/Account/recordTypes/Distributor.recordType-meta.xml[m
+[1m+++ b/force-app/main/default/objects/Account/recordTypes/Distributor.recordType-meta.xml[m
+[36m@@ -2,6 +2,7 @@[m
+ <RecordType xmlns="http://soap.sforce.com/2006/04/metadata">[m
+     <fullName>Distributor</fullName>[m
+     <active>true</active>[m
+[32m+[m[32m    <compactLayoutAssignment>Account_Summary</compactLayoutAssignment>[m
+     <label>Distributor</label>[m
+     <picklistValues>[m
+         <picklist>AccountSource</picklist>[m
+[36m@@ -26,6 +27,55 @@[m
+             <default>false</default>[m
+         </values>[m
+     </picklistValues>[m
+[32m+[m[32m    <picklistValues>[m
+[32m+[m[32m        <picklist>Active__c</picklist>[m
+[32m+[m[32m        <values>[m
+[32m+[m[32m            <fullName>No</fullName>[m
+[32m+[m[32m            <default>false</default>[m
+[32m+[m[32m        </values>[m
+[32m+[m[32m        <values>[m
+[32m+[m[32m            <fullName>Yes</fullName>[m
+[32m+[m[32m            <default>false</default>[m
+[32m+[m[32m        </values>[m
+[32m+[m[32m    </picklistValues>[m
+[32m+[m[32m    <picklistValues>[m
+[32m+[m[32m        <picklist>Compliance_Status__c</picklist>[m
+[32m+[m[32m        <values>[m
+[32m+[m[32m            <fullName>Compliant</fullName>[m
+[32m+[m[32m            <default>false</default>[m
+[32m+[m[32m        </values>[m
+[32m+[m[32m        <values>[m
+[32m+[m[32m            <fullName>Expired</fullName>[m
+[32m+[m[32m            <default>false</default>[m
+[32m+[m[32m        </values>[m
+[32m+[m[32m        <values>[m
+[32m+[m[32m            <fullName>Non-Compliant</fullName>[m
+[32m+[m[32m            <default>false</default>[m
+[32m+[m[32m        </values>[m
+[32m+[m[32m        <values>[m
+[32m+[m[32m            <fullName>Pending Review</fullName>[m
+[32m+[m[32m            <default>true</default>[m
+[32m+[m[32m        </values>[m
+[32m+[m[32m        <values>[m
+[32m+[m[32m            <fullName>Under Investigation</fullName>[m
+[32m+[m[32m            <default>false</default>[m
+[32m+[m[32m        </values>[m
+[32m+[m[32m    </picklistValues>[m
+[32m+[m[32m    <picklistValues>[m
+[32m+[m[32m        <picklist>CustomerPriority__c</picklist>[m
+[32m+[m[32m        <values>[m
+[32m+[m[32m            <fullName>High</fullName>[m
+[32m+[m[32m            <default>false</default>[m
+[32m+[m[32m        </values>[m
+[32m+[m[32m        <values>[m
+[32m+[m[32m            <fullName>Low</fullName>[m
+[32m+[m[32m            <default>false</default>[m
+[32m+[m[32m        </values>[m
+[32m+[m[32m        <values>[m
+[32m+[m[32m            <fullName>Medium</fullName>[m
+[32m+[m[32m            <default>false</default>[m
+[32m+[m[32m        </values>[m
+[32m+[m[32m    </picklistValues>[m
+     <picklistValues>[m
+         <picklist>Industry</picklist>[m
+         <values>[m
+[36m@@ -176,6 +226,44 @@[m
+             <default>false</default>[m
+         </values>[m
+     </picklistValues>[m
+[32m+[m[32m    <picklistValues>[m
+[32m+[m[32m        <picklist>Partner_Status__c</picklist>[m
+[32m+[m[32m        <values>[m
+[32m+[m[32m            <fullName>Active</fullName>[m
+[32m+[m[32m            <default>false</default>[m
+[32m+[m[32m        </values>[m
+[32m+[m[32m        <values>[m
+[32m+[m[32m            <fullName>Blacklisted</fullName>[m
+[32m+[m[32m            <default>false</default>[m
+[32m+[m[32m        </values>[m
+[32m+[m[32m        <values>[m
+[32m+[m[32m            <fullName>Inactive</fullName>[m
+[32m+[m[32m            <default>false</default>[m
+[32m+[m[32m        </values>[m
+[32m+[m[32m        <values>[m
+[32m+[m[32m            <fullName>Pending Verification</fullName>[m
+[32m+[m[32m            <default>true</default>[m
+[32m+[m[32m        </values>[m
+[32m+[m[32m        <values>[m
+[32m+[m[32m            <fullName>Suspended</fullName>[m
+[32m+[m[32m            <default>false</default>[m
+[32m+[m[32m        </values>[m
+[32m+[m[32m    </picklistValues>[m
+[32m+[m[32m    <picklistValues>[m
+[32m+[m[32m        <picklist>Partner_Type__c</picklist>[m
+[32m+[m[32m        <values>[m
+[32m+[m[32m            <fullName>Distributor</fullName>[m
+[32m+[m[32m            <default>true</default>[m
+[32m+[m[32m        </values>[m
+[32m+[m[32m        <values>[m
+[32m+[m[32m            <fullName>Retailer</fullName>[m
+[32m+[m[32m            <default>false</default>[m
+[32m+[m[32m        </values>[m
+[32m+[m[32m        <values>[m
+[32m+[m[32m            <fullName>Wholesaler</fullName>[m
+[32m+[m[32m            <default>false</default>[m
+[32m+[m[32m        </values>[m
+[32m+[m[32m    </picklistValues>[m
+     <picklistValues>[m
+         <picklist>Rating</picklist>[m
+         <values>[m
+[36m@@ -191,6 +279,48 @@[m
+             <default>false</default>[m
+         </values>[m
+     </picklistValues>[m
+[32m+[m[32m    <picklistValues>[m
+[32m+[m[32m        <picklist>Risk_Level__c</picklist>[m
+[32m+[m[32m        <values>[m
+[32m+[m[32m            <fullName>Critical</fullName>[m
+[32m+[m[32m            <default>false</defaul
