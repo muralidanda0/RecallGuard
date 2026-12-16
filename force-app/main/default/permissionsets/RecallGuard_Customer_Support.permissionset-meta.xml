@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Grants authorized customer support users access to customer complaint registration, complaint tracking and relevant recall information.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>RecallGuard Customer Support</label>
+</PermissionSet>

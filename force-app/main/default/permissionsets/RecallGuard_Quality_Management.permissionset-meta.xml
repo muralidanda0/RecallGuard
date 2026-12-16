@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Grants quality managers access to quality investigations, product recall management, recall items and corrective action supervision.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>RecallGuard Quality Management</label>
+</PermissionSet>
