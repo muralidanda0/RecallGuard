@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <assignments>
+        <name>Capture_Reviewer</name>
+        <label>Capture Approving User</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Approved_By__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Capture running user on pending-to-approved transition. Validate against actual ProcessInstance.LastActorId before release.</description>
+    <interviewLabel>RG Compensation Approver Capture {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RG Compensation Approver Capture</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Capture_Reviewer</targetReference>
+        </connector>
+        <filterFormula>AND(ISPICKVAL({!$Record.Approval_Status__c}, "Approved"), ISPICKVAL({!$Record__Prior.Approval_Status__c}, "Pending Approval"))</filterFormula>
+        <object>Compensation__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

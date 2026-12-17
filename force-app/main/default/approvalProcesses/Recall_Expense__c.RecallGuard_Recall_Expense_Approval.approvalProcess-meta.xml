@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>true</allowRecall>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>Name</field>
+        <field>Expense_Title__c</field>
+        <field>Product_Recall__c</field>
+        <field>Expense_Category__c</field>
+        <field>Expense_Description__c</field>
+        <field>Expense_Date__c</field>
+        <field>Expense_Amount__c</field>
+        <field>Tax_Amount__c</field>
+        <field>Total_Expense_Amount__c</field>
+        <field>Payment_Due_Date__c</field>
+        <field>Submitted_By__c</field>
+        <field>Service_Provider__c</field>
+        <field>Expense_Status__c</field>
+        <field>Owner</field>
+        <field>Approval_Reviewer__c</field>
+        <field>Approval_Status__c</field>
+        <field>Approved_By__c</field>
+        <field>Approval_Date__c</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>Approval_Reviewer__c</name>
+                <type>relatedUserField</type>
+            </approver>
+            <whenMultipleApprovers>Unanimous</whenMultipleApprovers>
+        </assignedApprover>
+        <description>Review the request and its financial details before settlement or payment.</description>
+        <label>Finance Management Approval</label>
+        <name>Finance_Management_Approval</name>
+    </approvalStep>
+    <description>Controlled finance review of recall expense records. Owner submission, designated reviewer, approval history and locking.</description>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
+    <entryCriteria>
+        <formula>AND(
+    ISPICKVAL(Expense_Status__c, "Draft"),
+    OR(ISPICKVAL(Approval_Status__c, "Not Submitted"), ISPICKVAL(Approval_Status__c, "Recalled from Approval")),
+    ISBLANK(Approval_Date__c),
+    ISBLANK(Approved_By__c),
+    NOT(ISBLANK(Approval_Reviewer__c)),
+    Approval_Reviewer__c &lt;&gt; OwnerId,
+    Approval_Reviewer__c &lt;&gt; $User.Id,
+    Approval_Reviewer__r.IsActive,
+    NOT(ISBLANK(Product_Recall__c)),
+    NOT(ISBLANK(Submitted_By__c)),
+    Submitted_By__c = OwnerId,
+    NOT(ISBLANK(Expense_Date__c)),
+    Expense_Date__c &lt;= TODAY(),
+    NOT(ISBLANK(Payment_Due_Date__c)),
+    Payment_Due_Date__c &gt;= Expense_Date__c,
+    NOT(ISBLANK(Expense_Amount__c)),
+    Expense_Amount__c &gt; 0,
+    NOT(ISBLANK(Tax_Amount__c)),
+    Tax_Amount__c &gt;= 0,
+    NOT(ISBLANK(Paid_Amount__c)),
+    Paid_Amount__c = 0,
+    ISBLANK(Payment_Date__c),
+    NOT(ISBLANK(TEXT(Payment_Method__c))),
+    LEN(Expense_Description__c) &gt; 0
+)</formula>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>RG_Expense_Approval_Approved</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>RG_Expense_Approval_Date</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>RG_Expense_Status_Approved</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>false</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>RG_Expense_Approval_Rejected</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>RG_Expense_Status_Rejected</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <initialSubmissionActions>
+        <action>
+            <name>RG_Expense_Approval_Pending</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>RG_Expense_Status_Pending</name>
+            <type>FieldUpdate</type>
+        </action>
+    </initialSubmissionActions>
+    <label>RecallGuard Recall Expense Approval</label>
+    <processOrder>1</processOrder>
+    <recallActions>
+        <action>
+            <name>RG_Expense_Approval_Withdrawn</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>RG_Expense_Status_Draft</name>
+            <type>FieldUpdate</type>
+        </action>
+    </recallActions>
+    <recordEditability>AdminOnly</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>

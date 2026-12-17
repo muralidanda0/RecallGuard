@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>true</allowRecall>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>Name</field>
+        <field>Product_Recovery__c</field>
+        <field>Compensation_Type__c</field>
+        <field>Compensation_Quantity__c</field>
+        <field>Eligible_Quantity__c</field>
+        <field>Unit_Compensation_Rate__c</field>
+        <field>Additional_Compensation__c</field>
+        <field>Deduction_Amount__c</field>
+        <field>Total_Compensation_Amount__c</field>
+        <field>Compensation_Reason__c</field>
+        <field>Finance_Officer__c</field>
+        <field>Request_Date__c</field>
+        <field>Settlement_Due_Date__c</field>
+        <field>Compensation_Status__c</field>
+        <field>Owner</field>
+        <field>Approval_Reviewer__c</field>
+        <field>Approval_Status__c</field>
+        <field>Approved_By__c</field>
+        <field>Approval_Date__c</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>Approval_Reviewer__c</name>
+                <type>relatedUserField</type>
+            </approver>
+            <whenMultipleApprovers>Unanimous</whenMultipleApprovers>
+        </assignedApprover>
+        <description>Review the request and its financial details before settlement or payment.</description>
+        <label>Finance Management Approval</label>
+        <name>Finance_Management_Approval</name>
+    </approvalStep>
+    <description>Controlled finance review of compensation records. Owner submission, designated reviewer, approval history and locking.</description>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
+    <entryCriteria>
+        <formula>AND(
+    ISPICKVAL(Compensation_Status__c, "Draft"),
+    OR(ISPICKVAL(Approval_Status__c, "Not Submitted"), ISPICKVAL(Approval_Status__c, "Recalled from Approval")),
+    ISBLANK(Approval_Date__c),
+    ISBLANK(Approved_By__c),
+    NOT(ISBLANK(Approval_Reviewer__c)),
+    Approval_Reviewer__c &lt;&gt; OwnerId,
+    Approval_Reviewer__c &lt;&gt; $User.Id,
+    Approval_Reviewer__r.IsActive,
+    NOT(ISBLANK(Product_Recovery__c)),
+    NOT(ISBLANK(Finance_Officer__c)),
+    Approval_Reviewer__c &lt;&gt; Finance_Officer__c,
+    NOT(ISBLANK(Request_Date__c)),
+    Request_Date__c &lt;= TODAY(),
+    Compensation_Quantity__c &gt; 0,
+    Compensation_Quantity__c &lt;= Eligible_Quantity__c,
+    NOT(ISBLANK(Unit_Compensation_Rate__c)),
+    Unit_Compensation_Rate__c &gt;= 0,
+    NOT(ISBLANK(Additional_Compensation__c)),
+    Additional_Compensation__c &gt;= 0,
+    NOT(ISBLANK(Deduction_Amount__c)),
+    Deduction_Amount__c &gt;= 0,
+    Deduction_Amount__c &lt;= Base_Compensation_Amount__c,
+    Total_Compensation_Amount__c &gt;= 0,
+    NOT(ISBLANK(Settled_Amount__c)),
+    Settled_Amount__c = 0,
+    ISBLANK(Settlement_Date__c),
+    LEN(Compensation_Reason__c) &gt; 0
+)</formula>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>RG_Comp_Approval_Approved</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>RG_Comp_Approval_Date</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>RG_Comp_Status_Approved</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>false</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>RG_Comp_Approval_Rejected</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>RG_Comp_Status_Rejected</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <initialSubmissionActions>
+        <action>
+            <name>RG_Comp_Approval_Pending</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>RG_Comp_Status_Pending</name>
+            <type>FieldUpdate</type>
+        </action>
+    </initialSubmissionActions>
+    <label>RecallGuard Compensation Approval</label>
+    <processOrder>1</processOrder>
+    <recallActions>
+        <action>
+            <name>RG_Comp_Approval_Withdrawn</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>RG_Comp_Status_Draft</name>
+            <type>FieldUpdate</type>
+        </action>
+    </recallActions>
+    <recordEditability>AdminOnly</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>

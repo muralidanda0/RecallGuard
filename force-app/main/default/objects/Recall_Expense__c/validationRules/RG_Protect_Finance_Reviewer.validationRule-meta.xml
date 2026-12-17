@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RG_Protect_Finance_Reviewer</fullName>
+    <active>true</active>
+    <description>Protect reviewer assignment and prevent routing changes after submission.</description>
+    <errorConditionFormula>OR(AND(NOT($Permission.RG_Manage_Finance_Approval_Routing), OR(AND(ISNEW(), NOT(ISBLANK(Approval_Reviewer__c))), AND(NOT(ISNEW()), ISCHANGED(Approval_Reviewer__c)))), AND(NOT(ISNEW()), ISCHANGED(Approval_Reviewer__c), OR(ISPICKVAL(PRIORVALUE(Approval_Status__c), "Pending Approval"), ISPICKVAL(PRIORVALUE(Approval_Status__c), "Approved"))))</errorConditionFormula>
+    <errorDisplayField>Approval_Reviewer__c</errorDisplayField>
+    <errorMessage>Only authorized routing administrators may assign reviewers; pending and approved reviewer assignments are protected.</errorMessage>
+</ValidationRule>

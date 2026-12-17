@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>RG_Comp_Approval_Pending</fullName>
+        <description>Compensation: Approval Pending</description>
+        <field>Approval_Status__c</field>
+        <literalValue>Pending Approval</literalValue>
+        <name>RG Comp Approval Pending</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Comp_Status_Pending</fullName>
+        <description>Compensation: Status Pending</description>
+        <field>Compensation_Status__c</field>
+        <literalValue>Pending Approval</literalValue>
+        <name>RG Comp Status Pending</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Comp_Approval_Approved</fullName>
+        <description>Compensation: Approval Approved</description>
+        <field>Approval_Status__c</field>
+        <literalValue>Approved</literalValue>
+        <name>RG Comp Approval Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Comp_Approval_Date</fullName>
+        <description>Compensation: Approval Date</description>
+        <field>Approval_Date__c</field>
+        <formula>NOW()</formula>
+        <name>RG Comp Approval Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Comp_Status_Approved</fullName>
+        <description>Compensation: Status Approved</description>
+        <field>Compensation_Status__c</field>
+        <literalValue>Approved</literalValue>
+        <name>RG Comp Status Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Comp_Approval_Rejected</fullName>
+        <description>Compensation: Approval Rejected</description>
+        <field>Approval_Status__c</field>
+        <literalValue>Rejected</literalValue>
+        <name>RG Comp Approval Rejected</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Comp_Status_Rejected</fullName>
+        <description>Compensation: Status Rejected</description>
+        <field>Compensation_Status__c</field>
+        <literalValue>Rejected</literalValue>
+        <name>RG Comp Status Rejected</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Comp_Approval_Withdrawn</fullName>
+        <description>Compensation: Approval Withdrawn</description>
+        <field>Approval_Status__c</field>
+        <literalValue>Recalled from Approval</literalValue>
+        <name>RG Comp Approval Withdrawn</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Comp_Status_Draft</fullName>
+        <description>Compensation: Status Draft</description>
+        <field>Compensation_Status__c</field>
+        <literalValue>Draft</literalValue>
+        <name>RG Comp Status Draft</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>

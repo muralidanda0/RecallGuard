@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>RG_Expense_Approval_Pending</fullName>
+        <description>Recall Expense: Approval Pending</description>
+        <field>Approval_Status__c</field>
+        <literalValue>Pending Approval</literalValue>
+        <name>RG Expense Approval Pending</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Expense_Status_Pending</fullName>
+        <description>Recall Expense: Status Pending</description>
+        <field>Expense_Status__c</field>
+        <literalValue>Submitted</literalValue>
+        <name>RG Expense Status Pending</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Expense_Approval_Approved</fullName>
+        <description>Recall Expense: Approval Approved</description>
+        <field>Approval_Status__c</field>
+        <literalValue>Approved</literalValue>
+        <name>RG Expense Approval Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Expense_Approval_Date</fullName>
+        <description>Recall Expense: Approval Date</description>
+        <field>Approval_Date__c</field>
+        <formula>NOW()</formula>
+        <name>RG Expense Approval Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Expense_Status_Approved</fullName>
+        <description>Recall Expense: Status Approved</description>
+        <field>Expense_Status__c</field>
+        <literalValue>Approved</literalValue>
+        <name>RG Expense Status Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Expense_Approval_Rejected</fullName>
+        <description>Recall Expense: Approval Rejected</description>
+        <field>Approval_Status__c</field>
+        <literalValue>Rejected</literalValue>
+        <name>RG Expense Approval Rejected</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Expense_Status_Rejected</fullName>
+        <description>Recall Expense: Status Rejected</description>
+        <field>Expense_Status__c</field>
+        <literalValue>Rejected</literalValue>
+        <name>RG Expense Status Rejected</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Expense_Approval_Withdrawn</fullName>
+        <description>Recall Expense: Approval Withdrawn</description>
+        <field>Approval_Status__c</field>
+        <literalValue>Recalled from Approval</literalValue>
+        <name>RG Expense Approval Withdrawn</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Expense_Status_Draft</fullName>
+        <description>Recall Expense: Status Draft</description>
+        <field>Expense_Status__c</field>
+        <literalValue>Draft</literalValue>
+        <name>RG Expense Status Draft</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>
