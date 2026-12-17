@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>RG_Recall_Approval_Approved</fullName>
+        <description>Sets the approval status to Approved after successful quality management approval.</description>
+        <field>Approval_Status__c</field>
+        <literalValue>Approved</literalValue>
+        <name>RG Recall Approval Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Recall_Approval_Date</fullName>
+        <description>Automatically records the date and time of successful product recall approval.</description>
+        <field>Approval_Date__c</field>
+        <formula>NOW()</formula>
+        <name>RG Recall Approval Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Recall_Approval_Rejected</fullName>
+        <description>Updates the approval status to Rejected when the product recall approval request is rejected.</description>
+        <field>Approval_Status__c</field>
+        <literalValue>Rejected</literalValue>
+        <name>RG Recall Approval Rejected</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Recall_Approval_Withdrawn</fullName>
+        <description>Updates the approval status when the submitter withdraws a pending product recall approval request.</description>
+        <field>Approval_Status__c</field>
+        <literalValue>Recalled from Approval</literalValue>
+        <name>RG Recall Approval Withdrawn</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Recall_Status_Approved</fullName>
+        <description>Updates the recall lifecycle status to Approved after final approval.</description>
+        <field>Recall_Status__c</field>
+        <literalValue>Approved</literalValue>
+        <name>RG Recall Status Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Recall_Status_Draft</fullName>
+        <description>Returns the product recall to Draft status when its approval request is withdrawn, allowing corrections and resubmission.</description>
+        <field>Recall_Status__c</field>
+        <literalValue>Draft</literalValue>
+        <name>RG Recall Status Draft</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Recall_Status_Rejected</fullName>
+        <description>Updates the product recall lifecycle status to Rejected following an unsuccessful approval request.</description>
+        <field>Recall_Status__c</field>
+        <literalValue>Rejected</literalValue>
+        <name>RG Recall Status Rejected</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Set_Recall_Approval_Date</fullName>
+        <description>Automatically records the date and time of successful product recall approval.</description>
+        <field>Approval_Date__c</field>
+        <formula>NOW()</formula>
+        <name>RG Set Recall Approval Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Set_Recall_Approval_Status_Approved</fullName>
+        <description>Updates the approval status to Approved after successful quality management approval.</description>
+        <field>Approval_Status__c</field>
+        <literalValue>Approved</literalValue>
+        <name>RG Set Recall Approval Status Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Set_Recall_Approval_Status_Pending</fullName>
+        <description>Updates the approval status to Pending Approval when a product recall is submitted for approval.</description>
+        <field>Approval_Status__c</field>
+        <literalValue>Pending Approval</literalValue>
+        <name>RG Set Recall Approval Status Pending</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Set_Recall_Status_Approved</fullName>
+        <description>Updates the product recall lifecycle status to Approved following successful approval.</description>
+        <field>Recall_Status__c</field>
+        <literalValue>Approved</literalValue>
+        <name>RG Set Recall Status Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>RG_Set_Recall_Status_Pending</fullName>
+        <description>Updates the product recall lifecycle status to Pending Approval upon submission for approval.</description>
+        <field>Recall_Status__c</field>
+        <literalValue>Pending Approval</literalValue>
+        <name>RG Set Recall Status Pending</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>

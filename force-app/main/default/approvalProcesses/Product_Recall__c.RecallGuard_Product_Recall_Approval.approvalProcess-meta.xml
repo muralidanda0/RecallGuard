@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>true</allowRecall>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>Name</field>
+        <field>Recall_Title__c</field>
+        <field>Product__c</field>
+        <field>Quality_Investigation__c</field>
+        <field>Recall_Type__c</field>
+        <field>Recall_Classification__c</field>
+        <field>Recall_Reason__c</field>
+        <field>Recall_Status__c</field>
+        <field>Initiation_Date__c</field>
+        <field>Target_Completion_Date__c</field>
+        <field>Total_Affected_Quantity__c</field>
+        <field>Estimated_Financial_Exposure__c</field>
+        <field>Distribution_Block_Required__c</field>
+        <field>Regulatory_Notification_Required__c</field>
+        <field>Recall_Manager__c</field>
+        <field>Owner</field>
+        <field>Approving_Authority__c</field>
+        <field>Approval_Status__c</field>
+        <field>Approval_Date__c</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>Approving_Authority__c</name>
+                <type>relatedUserField</type>
+            </approver>
+            <whenMultipleApprovers>Unanimous</whenMultipleApprovers>
+        </assignedApprover>
+        <description>Reviews product recall requests to ensure quality compliance, operational readiness, appropriate justification and authorized approval before recall execution.</description>
+        <label>Quality Management Approval</label>
+        <name>Quality_Management_Approval</name>
+    </approvalStep>
+    <description>Manages the formal review and approval of product recalls before recall execution, ensuring authorized decisions, controlled status transitions and approval traceability.</description>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
+    <entryCriteria>
+        <formula>AND(
+    ISPICKVAL(Recall_Status__c, &quot;Draft&quot;),
+    OR(
+        ISPICKVAL(Approval_Status__c, &quot;Not Submitted&quot;),
+        ISPICKVAL(Approval_Status__c, &quot;Recalled from Approval&quot;)
+    ),
+    NOT(ISBLANK(Approving_Authority__c)),
+    ISBLANK(Approval_Date__c),
+    Approving_Authority__c &lt;&gt; OwnerId
+)</formula>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>RG_Recall_Approval_Approved</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>RG_Recall_Approval_Date</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>RG_Recall_Status_Approved</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>false</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>RG_Recall_Approval_Rejected</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>RG_Recall_Status_Rejected</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <initialSubmissionActions>
+        <action>
+            <name>RG_Set_Recall_Approval_Status_Pending</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>RG_Set_Recall_Status_Pending</name>
+            <type>FieldUpdate</type>
+        </action>
+    </initialSubmissionActions>
+    <label>RecallGuard Product Recall Approval</label>
+    <processOrder>1</processOrder>
+    <recallActions>
+        <action>
+            <name>RG_Recall_Approval_Withdrawn</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>RG_Recall_Status_Draft</name>
+            <type>FieldUpdate</type>
+        </action>
+    </recallActions>
+    <recordEditability>AdminOnly</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>
