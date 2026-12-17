@@ -22,6 +22,7 @@
     <tabs>Product_Batch__c</tabs>
     <tabs>Batch_Distribution__c</tabs>
     <tabs>standard-Case</tabs>
+    <tabs>Register_Complaint</tabs>
     <tabs>Quality_Investigation__c</tabs>
     <tabs>Product_Recall__c</tabs>
     <tabs>Recall_Item__c</tabs>

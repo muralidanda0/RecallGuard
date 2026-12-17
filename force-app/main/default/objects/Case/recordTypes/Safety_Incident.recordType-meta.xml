@@ -150,6 +150,10 @@
             <fullName>GC5060</fullName>
             <default>false</default>
         </values>
+        <values>
+            <fullName>RG-PRD-001</fullName>
+            <default>false</default>
+        </values>
     </picklistValues>
     <picklistValues>
         <picklist>Reason</picklist>

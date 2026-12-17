@@ -173,6 +173,11 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
+        <field>Case.ProductId</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
         <field>Case.Product_Batch__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -586,6 +591,10 @@
         <field>Recall_Item__c.Recovery_Percentage__c</field>
         <readable>true</readable>
     </fieldPermissions>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>RecallGuard_Customer_Complaint_Registration</flow>
+    </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <label>RecallGuard Customer Support</label>
     <objectPermissions>
@@ -696,4 +705,8 @@
         <recordType>Case.Safety_Incident</recordType>
         <visible>true</visible>
     </recordTypeVisibilities>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>RunFlow</name>
+    </userPermissions>
 </PermissionSet>

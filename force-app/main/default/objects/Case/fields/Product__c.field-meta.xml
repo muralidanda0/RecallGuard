@@ -55,6 +55,11 @@
                 <default>false</default>
                 <label>GC1020</label>
             </value>
+            <value>
+                <fullName>RG-PRD-001</fullName>
+                <default>false</default>
+                <label>RG-PRD-001</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>
