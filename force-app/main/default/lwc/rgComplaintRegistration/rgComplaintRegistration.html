@@ -1,0 +1,6 @@
+<template><lightning-card title="RecallGuard | Complaint Registration" icon-name="standard:case"><div class="workspace">
+<p class="intro">Register a quality complaint using the existing RecallGuard guided process.</p>
+<template lwc:if={active}><lightning-flow flow-api-name="RecallGuard_Customer_Complaint_Registration" flow-finish-behavior="NONE" onstatuschange={handleStatus}></lightning-flow></template>
+<template lwc:if={message}><p role="status">{message}</p></template>
+<template lwc:if={finished}><lightning-button label="Register another complaint" onclick={restart}></lightning-button></template>
+</div></lightning-card></template>

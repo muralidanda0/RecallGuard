@@ -1,0 +1,10 @@
+<template><lightning-card title="RecallGuard | Batch Traceability" icon-name="standard:product"><div class="workspace">
+<p class="intro">Confirmed shipments and advisory risk for the selected batch. Results reflect accessible records.</p>
+<lightning-record-picker label="Product batch" object-api-name="Product_Batch__c" value={selectedId} onchange={handleSelection} disabled={busy}></lightning-record-picker>
+<div class="actions"><lightning-button variant="brand" label="Load / Refresh" onclick={load} disabled={disabled}></lightning-button></div>
+<template lwc:if={busy}><lightning-spinner alternative-text="Loading" size="small"></lightning-spinner></template>
+<template lwc:if={error}><p class="error" role="alert">{error}</p></template>
+<template lwc:if={result}><div class="metrics"><div class="metric"><span class="metric-label">Batch</span><span class="metric-value">{result.batch.Batch_Number__c}</span></div><div class="metric"><span class="metric-label">Batch status</span><span class="metric-value">{result.batch.Batch_Status__c}</span></div><div class="metric"><span class="metric-label">Advisory risk</span><span class="metric-value">{result.risk}</span></div></div>
+<template lwc:if={result.limitReached}><p class="notice">Up to 2,000 accessible shipments are shown; additional records may exist.</p></template>
+<template lwc:if={hasRows}><div class="table-wrap"><lightning-datatable key-field="Id" data={rows} columns={columns} hide-checkbox-column></lightning-datatable></div></template><template lwc:else><p>No accessible confirmed shipments found.</p></template></template>
+</div></lightning-card></template>

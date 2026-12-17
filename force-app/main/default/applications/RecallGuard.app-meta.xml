@@ -32,6 +32,11 @@
     <tabs>Recall_Expense__c</tabs>
     <tabs>standard-report</tabs>
     <tabs>standard-Dashboard</tabs>
+    <tabs>RG_Traceability_Workspace</tabs>
+    <tabs>RG_Complaint_Workspace</tabs>
+    <tabs>RG_Financial_Workspace</tabs>
+    <tabs>RG_Recall_Workspace</tabs>
+    <tabs>RG_Recovery_Workspace</tabs>
     <uiType>Lightning</uiType>
     <utilityBar>RecallGuard_UtilityBar</utilityBar>
 </CustomApplication>

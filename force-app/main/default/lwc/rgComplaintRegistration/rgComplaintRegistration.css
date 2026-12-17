@@ -1,0 +1,10 @@
+.workspace { padding: 1rem; }
+.intro { color: #40546b; margin-bottom: 1rem; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: .75rem; margin: 1rem 0; }
+.metric { border: 1px solid #d5dfe9; border-radius: .5rem; padding: .85rem; background: #f7f9fc; min-width: 0; overflow-wrap: anywhere; }
+.metric-label { display: block; font-size: .75rem; color: #40546b; }
+.metric-value { display: block; font-weight: 700; font-size: 1.35rem; color: #1b365d; }
+.notice { background: #fff4dd; padding: .75rem; margin: .75rem 0; border-radius: .25rem; color: #633b00; }
+.error { color: #ba0517; margin: .75rem 0; overflow-wrap: anywhere; }
+.actions { margin: .75rem 0; display: flex; gap: .5rem; flex-wrap: wrap; }
+.table-wrap { overflow-x: auto; }

@@ -1,0 +1,13 @@
+<template><lightning-card title="RecallGuard | Recall Management" icon-name="standard:work_order"><div class="workspace">
+<p class="intro">Inspect recall items. Authorized users may explicitly add a full batch to an unsubmitted draft recall.</p>
+<lightning-record-picker label="Product recall" object-api-name="Product_Recall__c" value={selectedId} onchange={handleSelection} disabled={busy}></lightning-record-picker>
+<div class="actions"><lightning-button variant="brand" label="Load / Refresh" onclick={load} disabled={disabled}></lightning-button></div>
+<template lwc:if={busy}><lightning-spinner alternative-text="Loading" size="small"></lightning-spinner></template>
+<template lwc:if={error}><p class="error" role="alert">{error}</p></template>
+<template lwc:if={message}><p role="status">{message}</p></template><template lwc:if={result}>
+<div class="metrics"><div class="metric"><span class="metric-label">Recall</span><span class="metric-value">{result.recall.Recall_Title__c}</span></div><div class="metric"><span class="metric-label">Status</span><span class="metric-value">{result.recall.Recall_Status__c}</span></div><div class="metric"><span class="metric-label">Approval</span><span class="metric-value">{result.recall.Approval_Status__c}</span></div></div>
+<template lwc:if={result.limitReached}><p class="notice">Up to 2,000 accessible items are shown.</p></template>
+<template lwc:if={hasRows}><div class="table-wrap"><lightning-datatable key-field="Id" data={rows} columns={columns} hide-checkbox-column></lightning-datatable></div></template><template lwc:else><p>No accessible recall items found.</p></template>
+<template lwc:if={canGenerate}><div class="notice"><p>One full batch per action. This creates a draft recall item only; it does not submit, approve or initiate a recall.</p><lightning-record-picker label="Batch to include" object-api-name="Product_Batch__c" filter={batchFilter} value={batchId} onchange={handleBatch} disabled={busy}></lightning-record-picker><lightning-input type="checkbox" label="I confirm the selected full batch" checked={confirmed} onchange={handleConfirm} disabled={busy}></lightning-input><div class="actions"><lightning-button label="Generate recall item" variant="brand" onclick={generate} disabled={generationDisabled}></lightning-button></div></div></template><template lwc:else><p class="notice">Generation is available only to authorized recall operators on eligible draft recalls.</p></template>
+</template>
+</div></lightning-card></template>
