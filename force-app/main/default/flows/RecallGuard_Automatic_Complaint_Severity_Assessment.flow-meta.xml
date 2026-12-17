@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>Updates safety, investigation and escalation requirements before saving the complaint.</description>
+        <name>Assign_Complaint_Assessment</name>
+        <label>Assign Complaint Assessment</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Safety_Incident__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Formula_Safety_Incident</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Investigation_Required__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Formula_Investigation_Required</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Escalation_Required__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Formula_Escalation_Required</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>END_ELEMENT_1</targetReference>
+        </connector>
+    </assignments>
+    <description>Automatically evaluates complaint severity, safety incidents and investigation requirements before saving Case records.</description>
+    <ends>
+        <name>END_ELEMENT_1</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <environments>Default</environments>
+    <formulas>
+        <description>Determines whether a complaint requires escalation.</description>
+        <name>Formula_Escalation_Required</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+    {!$Record.Escalation_Required__c},
+    ISPICKVAL({!$Record.Complaint_Severity__c}, &quot;Critical&quot;),
+    {!Formula_Safety_Incident}
+)</expression>
+    </formulas>
+    <formulas>
+        <description>Determines whether the complaint requires mandatory investigation.</description>
+        <name>Formula_Investigation_Required</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+    {!$Record.Investigation_Required__c},
+    ISPICKVAL({!$Record.Complaint_Severity__c}, &quot;High&quot;),
+    ISPICKVAL({!$Record.Complaint_Severity__c}, &quot;Critical&quot;),
+    {!Formula_Safety_Incident},
+    {!$Record.Recall_Recommended__c}
+)</expression>
+    </formulas>
+    <formulas>
+        <description>Automatically identifies safety incidents when an injury is reported.</description>
+        <name>Formula_Safety_Incident</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+    {!$Record.Safety_Incident__c},
+    {!$Record.Injury_Reported__c}
+)</expression>
+    </formulas>
+    <interviewLabel>RecallGuard Automatic Complaint Severity Assessment {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RecallGuard Automatic Complaint Severity Assessment</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Assign_Complaint_Assessment</targetReference>
+        </connector>
+        <filterFormula>NOT(
+    ISBLANK(
+        TEXT({!$Record.Complaint_Category__c})
+    )
+)</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>
