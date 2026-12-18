@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Product_Recall__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>RecallGuard reporting for Product_Recall__c; uses existing object and field access.</description>
+    <label>RG Product Recall</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Product_Recall__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Recall_Status__c</field>
+            <table>Product_Recall__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Recall_Title__c</field>
+            <table>Product_Recall__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Recall_Type__c</field>
+            <table>Product_Recall__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Recall_Classification__c</field>
+            <table>Product_Recall__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Approval_Status__c</field>
+            <table>Product_Recall__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Initiation_Date__c</field>
+            <table>Product_Recall__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Target_Completion_Date__c</field>
+            <table>Product_Recall__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Recall_Overdue__c</field>
+            <table>Product_Recall__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>CreatedDate</field>
+            <table>Product_Recall__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Approval_Date__c</field>
+            <table>Product_Recall__c</table>
+        </columns>
+        <masterLabel>RecallGuard Fields</masterLabel>
+    </sections>
+</ReportType>

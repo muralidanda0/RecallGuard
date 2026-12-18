@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Product_Batch__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>RecallGuard reporting for Product_Batch__c; uses existing object and field access.</description>
+    <label>RG Product Batch</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Product_Batch__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Batch_Risk_Level__c</field>
+            <table>Product_Batch__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Batch_Number__c</field>
+            <table>Product_Batch__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Product__c</field>
+            <table>Product_Batch__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Batch_Status__c</field>
+            <table>Product_Batch__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Quality_Inspection_Status__c</field>
+            <table>Product_Batch__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Manufactured_Quantity__c</field>
+            <table>Product_Batch__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Distributed_Quantity__c</field>
+            <table>Product_Batch__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Expiry_Date__c</field>
+            <table>Product_Batch__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>CreatedDate</field>
+            <table>Product_Batch__c</table>
+        </columns>
+        <masterLabel>RecallGuard Fields</masterLabel>
+    </sections>
+</ReportType>

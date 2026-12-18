@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Compensation__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>RecallGuard reporting for Compensation__c; uses existing object and field access.</description>
+    <label>RG Compensation</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Compensation__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Compensation_Status__c</field>
+            <table>Compensation__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Product_Recovery__c</field>
+            <table>Compensation__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Distributor_Name__c</field>
+            <table>Compensation__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Approval_Status__c</field>
+            <table>Compensation__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Total_Compensation_Amount__c</field>
+            <table>Compensation__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Settled_Amount__c</field>
+            <table>Compensation__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Outstanding_Amount__c</field>
+            <table>Compensation__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Settlement_Due_Date__c</field>
+            <table>Compensation__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>CreatedDate</field>
+            <table>Compensation__c</table>
+        </columns>
+        <masterLabel>RecallGuard Fields</masterLabel>
+    </sections>
+</ReportType>

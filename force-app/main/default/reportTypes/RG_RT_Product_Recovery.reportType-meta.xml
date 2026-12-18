@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Product_Recovery__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>RecallGuard reporting for Product_Recovery__c; uses existing object and field access.</description>
+    <label>RG Product Recovery</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Product_Recovery__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Verification_Status__c</field>
+            <table>Product_Recovery__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Recall_Item__c</field>
+            <table>Product_Recovery__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Distributor_Name__c</field>
+            <table>Product_Recovery__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Recovery_Status__c</field>
+            <table>Product_Recovery__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Expected_Recovery_Quantity__c</field>
+            <table>Product_Recovery__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Received_Quantity__c</field>
+            <table>Product_Recovery__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Verified_Quantity__c</field>
+            <table>Product_Recovery__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Verification_Date__c</field>
+            <table>Product_Recovery__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>CreatedDate</field>
+            <table>Product_Recovery__c</table>
+        </columns>
+        <masterLabel>RecallGuard Fields</masterLabel>
+    </sections>
+</ReportType>
